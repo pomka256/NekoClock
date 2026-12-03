@@ -14,7 +14,7 @@
   - Настройки: выбор темы персонажей, `24ч / 12ч` формат, ведущий ноль (`09:45` / `9:45`), прозрачность подложки (`0%–100%`), скорость анимации (`Плавно`, `Обычная`, `Быстро`).
 - **Приёмник Bluetooth-прокси-моста:**
   - `ProxyWearableListenerService` (`WearableListenerService`) пробуждается Play Services только при открытии канала с часов по пути `/nekoclock/http_proxy` (нулевой расход батареи в простое).
-  - `PhoneProxyCoordinator` + `PhoneProxyKeepAliveService` (`foregroundServiceType="connectedDevice"`) открывают TCP-сокет на локальный HTTP-прокси телефона `127.0.0.1:<port>` (по умолчанию `10809`, настраивается в интерфейсе `:app`) и двунаправленно передают потоки байтов. После закрытия всех каналов сервис останавливается через 20 секунд простоя.
+  - `PhoneProxyCoordinator` + `PhoneProxyKeepAliveService` (`foregroundServiceType="connectedDevice"`) открывают TCP-сокет на локальный HTTP-прокси телефона `127.0.0.1:<port>` (по умолчанию `10809`, настраивается в интерфейсе `:app`) и двунаправленно передают потоки байтов. После закрытия всех каналов сервис останавливается через 20 секунд простоя. Это позволяет приложениям на часах (например, Gemini / Ассистенту) выходить в сеть через прокси телефона на мобильном интернете без зависимости от Wi-Fi.
 
 ### 2. `:watchface` — NekoClock Pixel Watch Face (`com.nekoclock.watchface`)
 - **Стек:** Чистый декларативный **Watch Face Format v1** (`res/raw/watchface.xml`, `android:hasCode="false"`), без Java/Kotlin-кода — минимальный расход батареи и полная совместимость с Wear OS 4–6+.
@@ -105,3 +105,9 @@ adb -s <WATCH_IP>:<PORT> shell settings delete global http_proxy
 
 - **Touhou Project** — фанатский пиксель-арт по вселенной Touhou Project (переработанный набор `booru-touhoulat` с 4-кадровой idle-анимацией дыхания и моргания).
 - **Moe-Counter** ([journey-ad/Moe-Counter](https://github.com/journey-ad/Moe-Counter)) — переработанные открытые пиксельные спрайты счётчиков (`gelbooru` / `moebooru` стилистики для темы *Neko Original*).
+
+---
+
+## Лицензия
+
+Проект распространяется под лицензией [MIT](LICENSE).
