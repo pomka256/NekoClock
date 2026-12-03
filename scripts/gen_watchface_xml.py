@@ -47,7 +47,8 @@ HP_X, HP_Y, HP_W, HP_H = 94, 362, 156, 30
 PCT_X, PCT_Y, PCT_W, PCT_H = HP_X + HP_W + 10, 356, 100, 42
 
 H_EXPR = '([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])'
-FOUR_EXPR = f'([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor({H_EXPR}/10)!=0)'
+H_TENS_EXPR = f'(({H_EXPR})-(({H_EXPR})%10))'
+FOUR_EXPR = f'([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||{H_TENS_EXPR}!=0)'
 FPS_EXPR = '([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5))'
 
 LINES = []
@@ -208,15 +209,15 @@ def emit_clock_layer(layer_tag, is_ambient, lvl):
     x3_m1 = x3_col + C3_W + GAP_3               # 188
     x3_m2 = x3_m1 + D3_W + GAP_3                # 300
 
-    h1_cases = [(d, f'floor({H_EXPR} / 10) == {d}') for d in range(3)]
+    h1_cases = [(d, f'(({H_EXPR}) - (({H_EXPR}) % 10)) == {d * 10}') for d in range(3)]
     h_mod_cases = [(d, f'({H_EXPR} % 10) == {d}') for d in range(10)]
-    m1_cases = [(d, f'floor([MINUTE] / 10) == {d}') for d in range(6)]
+    m1_cases = [(d, f'([MINUTE] - ([MINUTE] % 10)) == {d * 10}') for d in range(6)]
     m2_cases = [(d, f'([MINUTE] % 10) == {d}') for d in range(10)]
 
     # Leading hour digit (only enabled in 4-digit mode)
     add('<Condition>', lvl)
     add('<Expressions>', lvl + 1)
-    add(f'<Expression name="{layer_tag}_show_h1"><![CDATA[[CONFIGURATION.leading_zero] == "TRUE" || floor({H_EXPR} / 10) != 0]]></Expression>', lvl + 2)
+    add(f'<Expression name="{layer_tag}_show_h1"><![CDATA[[CONFIGURATION.leading_zero] == "TRUE" || (({H_EXPR}) - (({H_EXPR}) % 10)) != 0]]></Expression>', lvl + 2)
     add('</Expressions>', lvl + 1)
     add(f'<Compare expression="{layer_tag}_show_h1">', lvl + 1)
     emit_shared_digit_slot(layer_tag, 'h1', x4_h1, None, '1', h1_cases, None, is_ambient, lvl + 2)
