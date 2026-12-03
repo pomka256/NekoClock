@@ -1,128 +1,163 @@
-# NekoClock — Gemini на Wear OS по Bluetooth (через VPN/прокси телефона без Wi-Fi и точки доступа) + Пиксельные часы
-
-## Зачем это нужно и как работает
-
-Когда умные часы на **Wear OS** (Samsung Galaxy Watch и др.) подключены к смартфону **только по Bluetooth** (на улице, в транспорте, на мобильном интернете телефона), возникает классическая проблема:
-- транзитный трафик часов через телефонный Bluetooth-шлюз часто **не попадает в VPN-туннель** на смартфоне, либо сервисы **Gemini / Google Ассистента** на часах теряют доступ без прямого Wi-Fi;
-- постоянно включать **точку доступа (Mobile Hotspot)** и держать Wi-Fi на часах — неудобно и быстро разряжает батарею обоих устройств.
-
-**NekoClock** решает эту задачу через встроенный **Bluetooth HTTP-прокси-мост** поверх Google Play Services Wearable `ChannelClient`:
-- На часах (`:wear`) поднимается лёгкий локальный TCP/HTTP-прокси **`127.0.0.1:8899`**.
-- Все соединения с часов упаковываются в защищённый Bluetooth-канал `ChannelClient` (`/nekoclock/http_proxy`) и передаются на смартфон (`:app`).
-- На смартфоне `:app` перенаправляет поток напрямую в локальный HTTP-прокси вашего VPN/прокси-клиента (**`127.0.0.1:10809`** по умолчанию — **v2rayNG, NekoBox, Happ** и др.).
-
-### Ключевые преимущества
-- **Без Wi-Fi и без точки доступа (Hotspot):** часы работают исключительно по Bluetooth от мобильного интернета телефона.
-- **Полная совместимость с VPN на телефоне:** прокси-клиент смартфона отправляет запросы с часов в тот же VPN-туннель, что и трафик самого телефона.
-- **Минимальный расход батареи в простое:** на часах `ServerSocket.accept()` спит на уровне ядра без опросов и без удержания `WakeLock`; на телефоне `WearableListenerService` пробуждается только при активных каналах и останавливает foreground-сервис через 20 секунд простоя.
-- **Бонус в комплекте:** минималистичный нативный WFF-циферблат для Wear OS (`:watchface`) с пиксельным календарём и 10-сегментным HP-баром батареи, а также анимированные виджеты для Android (рабочий стол и экран блокировки One UI / LockStar).
+[🇷🇺 Русский](#-nekoclock--прокси-для-gemini-на-wear-os-по-bluetooth-через-vpn-телефона-без-wi-fi) | [🇬🇧 English](#-nekoclock--wear-os-bluetooth-http-proxy-for-gemini-via-phones-vpn-without-wi-fi)
 
 ---
 
-## Схема маршрута трафика
+## 🇷🇺 NekoClock — Прокси для Gemini на Wear OS по Bluetooth через VPN телефона без Wi-Fi
+
+**NekoClock** — это лёгкий **Bluetooth HTTP-прокси для Wear OS** (Samsung Galaxy Watch 4/5/6/7/Ultra, Pixel Watch и др.), который позволяет запускать **Gemini / Google Ассистента** и другие приложения на часах **через включённый VPN или локальный прокси на смартфоне (`v2rayNG`, `NekoBox`, `Happ`, `Clash`)** при работе на мобильном интернете — **без подключения часов к Wi-Fi и без включения точки доступа (Mobile Hotspot)**.
+
+> В качестве приятного бонуса в проект входят минималистичный пиксельный WFF-циферблат для Wear OS и анимированные виджеты часов для смартфона.
+
+### Зачем это нужно и чем отличается от Permanent Proxy и VPN на часах
+
+Когда часы на Wear OS подключены к телефону **только по Bluetooth** (на улице, в транспорте, на мобильной сети), транзитный сетевой трафик часов через стандартный Bluetooth-шлюз часто **идёт в обход VPN-туннеля смартфона**, из-за чего **Gemini на Galaxy Watch / Wear OS перестаёт отвечать** без отдельного Wi-Fi или раздачи интернета по Hotspot.
+
+- **В отличие от устаревшего `Permanent Proxy`**, который опирается на старые схемы проброса и нередко теряет связь или требует костылей с локальной сетью, NekoClock использует нативный двусторонний поток **Play Services Wearable `ChannelClient`** (`/nekoclock/http_proxy`).
+- **В отличие от запуска полноценных VPN-клиентов на самих часах**, часы не поддерживают тяжёлые шифрующие туннели и не разряжают аккумулятор: весь трафик с локального сокета часов `127.0.0.1:8899` уходит по Bluetooth на смартфон, где уже работает ваш основной VPN/прокси-клиент (`127.0.0.1:10809`).
+- **Нулевой расход в простое:** на часах `ServerSocket.accept()` спит на уровне ядра без опросов и без удержания `WakeLock`; на телефоне `WearableListenerService` пробуждается только при реальных запросах с часов и останавливает foreground-сервис через 20 секунд простоя.
+
+### Схема маршрута трафика
 
 ```text
-[Gemini / Приложения на часах] -> [127.0.0.1:8899 (:wear)] ==(Bluetooth ChannelClient)==> [NekoClock (:app)] -> [127.0.0.1:10809 (VPN-клиент на телефоне)] -> [Интернет]
+[Gemini / Приложения на часах] -> [127.0.0.1:8899 (:wear)] ==(Bluetooth ChannelClient)==> [NekoClock (:app)] -> [127.0.0.1:10809 (v2rayNG / NekoBox / Happ / Clash)] -> [Интернет]
 ```
 
----
+### Пошаговый запуск связки «Телефон с VPN + Часы по Bluetooth без Wi-Fi»
 
-## Пошаговый запуск связки «Телефон с VPN + Часы без Wi-Fi»
-
-### Шаг 1. Настройка VPN-клиента на смартфоне
-1. Установите и запустите на телефоне ваш прокси/VPN-клиент (например, **v2rayNG**, **NekoBox**, **Happ**).
-2. В настройках клиента включите локальный **HTTP-прокси** на порту **`10809`** (при необходимости включите *Allow LAN* / локальное прослушивание; для моста через `127.0.0.1` достаточно локального HTTP-порта).
-
-### Шаг 2. Установка и настройка `:app` на смартфоне
-1. Установите [`NekoClock-Widget-v1.0.apk`](https://github.com/pomka256/NekoClock/releases/tag/v1.0.0) и добавьте приложение в исключения оптимизации батареи, чтобы One UI / Android не усыплял сервис при выключенном экране:
+1. **Настройте VPN/прокси-клиент на смартфоне:**
+   - Включите в `v2rayNG`, `NekoBox`, `Happ`, `Clash` или аналогичном клиенте локальный **HTTP-прокси** (по умолчанию порт **`10809`**).
+2. **Установите [`NekoClock-Widget-v1.0.apk`](https://github.com/pomka256/NekoClock/releases/tag/v1.0.0) (`:app`) на смартфон:**
    ```powershell
    adb -s <PHONE_ID> install -r NekoClock-Widget-v1.0.apk
    adb -s <PHONE_ID> shell dumpsys deviceidle whitelist +com.nekoclock.app
    ```
-2. Откройте **NekoClock** на телефоне, в карточке **«Bluetooth-прокси для Wear OS»** проверьте, что мост включён и порт совпадает с HTTP-портом вашего VPN-клиента (по умолчанию **`10809`**).
+   Откройте **NekoClock** на телефоне и убедитесь, что в карточке **«Bluetooth-прокси для Wear OS»** мост включён и указан порт вашего VPN (`10809` или другой).
+3. **Установите [`NekoClock-WearProxy-v1.0.apk`](https://github.com/pomka256/NekoClock/releases/tag/v1.0.0) (`:wear`) и при желании циферблат [`NekoClock-WatchFace-v1.0.apk`](https://github.com/pomka256/NekoClock/releases/tag/v1.0.0) (`:watchface`) на часы:**
+   ```powershell
+   adb connect <WATCH_IP>:<PORT>
+   adb -s <WATCH_IP>:<PORT> install -r NekoClock-WearProxy-v1.0.apk
+   adb -s <WATCH_IP>:<PORT> install -r NekoClock-WatchFace-v1.0.apk
 
-### Шаг 3. Установка `:wear` и `:watchface` на часы по ADB
-Включите на часах *Для разработчиков → Отладка по Wi-Fi*, подключитесь и установите прокси-модуль (и при желании циферблат):
-```powershell
-adb connect <WATCH_IP>:<PORT>
-
-adb -s <WATCH_IP>:<PORT> install -r NekoClock-WearProxy-v1.0.apk
-adb -s <WATCH_IP>:<PORT> install -r NekoClock-WatchFace-v1.0.apk
-
-# Исключение из Doze и запуск локального прокси 127.0.0.1:8899 на часах
-adb -s <WATCH_IP>:<PORT> shell dumpsys deviceidle whitelist +com.nekoclock.app
-adb -s <WATCH_IP>:<PORT> shell am start -n com.nekoclock.app/com.yan.android.anitime.wear.MainActivity
-```
-
-### Шаг 4. Назначение глобального прокси на часах и тест чисто по Bluetooth
-1. Отключите кастомный Private DNS на часах (чтобы DNS-резолвинг шёл через прокси) и укажите локальный мост `127.0.0.1:8899`:
+   adb -s <WATCH_IP>:<PORT> shell dumpsys deviceidle whitelist +com.nekoclock.app
+   adb -s <WATCH_IP>:<PORT> shell am start -n com.nekoclock.app/com.yan.android.anitime.wear.MainActivity
+   ```
+4. **Назначьте локальный HTTP-прокси на часах и отключите Wi-Fi:**
    ```powershell
    adb -s <WATCH_IP>:<PORT> shell settings put global private_dns_mode off
    adb -s <WATCH_IP>:<PORT> shell settings delete global private_dns_specifier
    adb -s <WATCH_IP>:<PORT> shell settings put global http_proxy 127.0.0.1:8899
    ```
-2. **Отключите Wi-Fi и точку доступа** — оставьте на телефоне мобильный интернет с запущенным VPN и **Bluetooth**-связь с часами.
-3. Откройте **NekoClock Proxy** на часах и нажмите **«Проверить мост»** (должен вернуться ответ `OK: HTTP/1.1 204 No Content`), после чего запустите **Gemini** на часах.
+   Выключите Wi-Fi и точку доступа (Mobile Hotspot), оставьте на телефоне мобильный интернет с VPN и Bluetooth-связь с часами. Нажмите **«Проверить мост»** в **NekoClock Proxy** на часах (`OK: HTTP/1.1 204 No Content`) и запускайте **Gemini**.
 
-Для отключения глобального прокси на часах:
-```powershell
-adb -s <WATCH_IP>:<PORT> shell settings delete global http_proxy
-```
+   Для сброса прокси на часах:
+   ```powershell
+   adb -s <WATCH_IP>:<PORT> shell settings delete global http_proxy
+   ```
 
----
-
-## Архитектура из трёх модулей
+### Архитектура модулей
 
 | Модуль | `applicationId` | Назначение |
 | :--- | :--- | :--- |
-| **`:app`** | `com.nekoclock.app` | Приложение для смартфона: приёмник `ProxyWearableListenerService` + `PhoneProxyCoordinator` (`ChannelClient` → `127.0.0.1:<port>`), настройки прокси и анимированный виджет `4×2` (рабочий стол и Good Lock → LockStar). |
-| **`:wear`** | `com.nekoclock.app` | Фоновый сервис `WatchProxyService` для Wear OS: поднимает локальный TCP/HTTP-прокси `127.0.0.1:8899` и передаёт потоки через `ChannelClient` (`/nekoclock/http_proxy`). Вынесен отдельно от `:watchface`, так как WFF запрещает исполняемый код, а `ChannelClient` требует совпадения `applicationId` и подписи с `:app`. |
-| **`:watchface`** | `com.nekoclock.watchface` | Чистый декларативный **Watch Face Format v1** (`android:hasCode="false"`): пиксельные часы, календарь, 10-сегментный HP-бар батареи, 5 цветов фона, слоты виджетов и экономичный AOD. |
-
-### Темы персонажей
-- **Neko Original** (`px_orig`) — полный цикл покадровой анимации.
-- **Touhou** (`px_touhou`) — персонажи Генсокё с 4-кадровой idle-анимацией дыхания и моргания.
+| **`:app`** | `com.nekoclock.app` | Телефонная часть: `ProxyWearableListenerService` + `PhoneProxyCoordinator` (`ChannelClient` → `127.0.0.1:<port>`), настройки порта и виджет `4×2` (рабочий стол и Good Lock → LockStar). |
+| **`:wear`** | `com.nekoclock.app` | Служба `WatchProxyService` для Wear OS: локальный TCP/HTTP-прокси `127.0.0.1:8899` поверх `ChannelClient` (`/nekoclock/http_proxy`). Вынесена в отдельный модуль, так как WFF запрещает код, а `ChannelClient` требует совпадения `applicationId` и подписи с `:app`. |
+| **`:watchface`** | `com.nekoclock.watchface` | Декларативный **Watch Face Format v1** (`android:hasCode="false"`): темы **Neko Original** и **Touhou**, пиксельный календарь, 10-сегментный HP-бар батареи, 5 фонов, слоты виджетов и статичный AOD. |
 
 ---
 
-## Сборка из исходников
+## 🇬🇧 NekoClock — Wear OS Bluetooth HTTP Proxy for Gemini via Phone's VPN Without Wi-Fi
 
-Требования: **JDK 17**, **Android SDK Platform 34** (`compileSdk = 34`, `buildToolsVersion = "34.0.0"`).
+**NekoClock** is a lightweight **Wear OS HTTP proxy over Bluetooth** (for Samsung Galaxy Watch 4/5/6/7/Ultra, Pixel Watch, etc.) that lets you run **Gemini / Google Assistant** and other watch apps through your **smartphone's active VPN or local proxy (`v2rayNG`, `NekoBox`, `Happ`, `Clash`)** while on mobile data — **with no Wi-Fi and no mobile hotspot needed**.
 
-1. Скопируйте [`keystore.properties.example`](keystore.properties.example) в `keystore/keystore.properties` и укажите ваш `.jks`-ключ:
+> As a bonus, the project bundles a minimal Watch Face Format (WFF) pixel watchface for Wear OS and animated pixel clock widgets for Android.
+
+### Why It Exists & How It Differs from Legacy Permanent Proxy / On-Watch VPNs
+
+When a Wear OS watch is tethered to a phone **over Bluetooth only** (on mobile data outdoors or commuting), Wear OS companion networking frequently **bypasses the phone's VPN tunnel** or leaves **Gemini** unable to connect without turning on Wi-Fi or a Mobile Hotspot.
+
+- **Unlike legacy `Permanent Proxy`**, which relies on older forwarding workarounds and often stalls across network transitions, NekoClock bridges raw TCP/HTTP `CONNECT` streams over Google Play Services Wearable **`ChannelClient`** (`/nekoclock/http_proxy`).
+- **Unlike running full VPN clients on the watch**, your smartwatch doesn't burn battery on heavy encryption or struggle with small-memory VPN limits — it forwards `127.0.0.1:8899` over Bluetooth directly to your phone's existing proxy port (`127.0.0.1:10809`).
+- **Zero idle battery drain:** on the watch, `ServerSocket.accept()` blocks in the kernel with no polling timers or idle `WakeLock`; on the phone, `WearableListenerService` wakes up on demand only when channels open and stops its foreground service after 20 seconds of inactivity.
+
+### Traffic Flow
+
+```text
+[Gemini / Watch Apps] -> [127.0.0.1:8899 (:wear)] ==(Bluetooth ChannelClient)==> [NekoClock (:app)] -> [127.0.0.1:10809 (v2rayNG / NekoBox / Happ / Clash)] -> [Internet]
+```
+
+### Step-by-Step Setup (Phone VPN + Watch over Bluetooth Only)
+
+1. **Enable a local HTTP proxy on your phone:**
+   - In `v2rayNG`, `NekoBox`, `Happ`, `Clash`, or another VPN/proxy client, turn on the local **HTTP proxy** listener (default port **`10809`**).
+2. **Install [`NekoClock-Widget-v1.0.apk`](https://github.com/pomka256/NekoClock/releases/tag/v1.0.0) (`:app`) on your phone:**
+   ```powershell
+   adb -s <PHONE_ID> install -r NekoClock-Widget-v1.0.apk
+   adb -s <PHONE_ID> shell dumpsys deviceidle whitelist +com.nekoclock.app
+   ```
+   Open **NekoClock** on the phone, enable **Bluetooth-прокси для Wear OS**, and confirm the target port (`10809` by default).
+3. **Install [`NekoClock-WearProxy-v1.0.apk`](https://github.com/pomka256/NekoClock/releases/tag/v1.0.0) (`:wear`) and optionally [`NekoClock-WatchFace-v1.0.apk`](https://github.com/pomka256/NekoClock/releases/tag/v1.0.0) (`:watchface`) on your watch via ADB:**
+   ```powershell
+   adb connect <WATCH_IP>:<PORT>
+   adb -s <WATCH_IP>:<PORT> install -r NekoClock-WearProxy-v1.0.apk
+   adb -s <WATCH_IP>:<PORT> install -r NekoClock-WatchFace-v1.0.apk
+
+   adb -s <WATCH_IP>:<PORT> shell dumpsys deviceidle whitelist +com.nekoclock.app
+   adb -s <WATCH_IP>:<PORT> shell am start -n com.nekoclock.app/com.yan.android.anitime.wear.MainActivity
+   ```
+4. **Point the watch global HTTP proxy to `127.0.0.1:8899` and turn off Wi-Fi:**
+   ```powershell
+   adb -s <WATCH_IP>:<PORT> shell settings put global private_dns_mode off
+   adb -s <WATCH_IP>:<PORT> shell settings delete global private_dns_specifier
+   adb -s <WATCH_IP>:<PORT> shell settings put global http_proxy 127.0.0.1:8899
+   ```
+   Disable Wi-Fi and Mobile Hotspot, keep mobile data + VPN active on the phone and Bluetooth connected to the watch. Tap the test button in **NekoClock Proxy** on the watch (`OK: HTTP/1.1 204 No Content`), then use **Gemini** on your watch over Bluetooth.
+
+   To clear the watch proxy later:
+   ```powershell
+   adb -s <WATCH_IP>:<PORT> shell settings delete global http_proxy
+   ```
+
+### 3-Module Architecture
+
+| Module | `applicationId` | Role |
+| :--- | :--- | :--- |
+| **`:app`** | `com.nekoclock.app` | Phone companion: `ProxyWearableListenerService` + `PhoneProxyCoordinator` (`ChannelClient` → `127.0.0.1:<port>`), port UI settings, and `4×2` home/lockscreen pixel clock widget. |
+| **`:wear`** | `com.nekoclock.app` | Wear OS background proxy `WatchProxyService` listening on `127.0.0.1:8899` and streaming via `ChannelClient` (`/nekoclock/http_proxy`). Separate from `:watchface` because WFF forbids executable code while `ChannelClient` requires matching `applicationId` and signing key with `:app`. |
+| **`:watchface`** | `com.nekoclock.watchface` | Pure declarative **Watch Face Format v1** (`android:hasCode="false"`): **Neko Original** & **Touhou** themes, pixel date, 10-segment HP battery bar, 5 backgrounds, complication slots, and low-power static AOD. |
+
+---
+
+## Releases & Build from Source / Релизы и сборка из исходников
+
+- **Prebuilt APKs / Готовые APK:** [`Releases v1.0.0`](https://github.com/pomka256/NekoClock/releases/tag/v1.0.0) (`NekoClock-Widget-v1.0.apk`, `NekoClock-WearProxy-v1.0.apk`, `NekoClock-WatchFace-v1.0.apk`).
+- **Requirements / Требования:** JDK 17, Android SDK Platform 34 (`compileSdk = 34`, `buildToolsVersion = "34.0.0"`).
+
+1. Copy [`keystore.properties.example`](keystore.properties.example) to `keystore/keystore.properties` and fill in your `.jks` signing key details (`:app` and `:wear` must share the same signing certificate for `ChannelClient` to connect):
    ```properties
    storeFile=keystore/your-release-key.jks
    storePassword=YOUR_STORE_PASSWORD
    keyAlias=YOUR_KEY_ALIAS
    keyPassword=YOUR_KEY_PASSWORD
    ```
-   *(Папка `keystore/` и файлы `*.jks` / `keystore.properties` исключены из Git. Модули `:app` и `:wear` должны быть подписаны одним и тем же ключом для работы `ChannelClient`.)*
-
-2. Соберите подписанные release APK всех трёх модулей:
+2. Build all three release APKs:
    ```powershell
    .\gradlew.bat :app:assembleRelease :wear:assembleRelease :watchface:assembleRelease
    ```
-   Готовые APK появятся в:
-   - `app/build/outputs/apk/release/NekoClock-Widget-v1.0.apk`
-   - `wear/build/outputs/apk/release/NekoClock-WearProxy-v1.0.apk`
-   - `watchface/build/outputs/apk/release/NekoClock-WatchFace-v1.0.apk`
+   Or debug builds without a release keystore:
+   ```powershell
+   .\gradlew.bat :app:assembleDebug :wear:assembleDebug :watchface:assembleDebug
+   ```
 
-Для локальной отладки без release-ключа используйте `assembleDebug`:
-```powershell
-.\gradlew.bat :app:assembleDebug :wear:assembleDebug :watchface:assembleDebug
-```
-
-Генераторы ресурсов и `watchface.xml` находятся в папке [`scripts/`](scripts/).
+Asset and WFF XML generators are in [`scripts/`](scripts/).
 
 ---
 
 ## Credits
 
-- **Touhou Project** — фанатский пиксель-арт по вселенной Touhou Project (переработанный набор `booru-touhoulat` с 4-кадровой idle-анимацией дыхания и моргания).
-- **Moe-Counter** ([journey-ad/Moe-Counter](https://github.com/journey-ad/Moe-Counter)) — переработанные открытые пиксельные спрайты счётчиков (`gelbooru` / `moebooru` стилистики для темы *Neko Original*).
+- **Touhou Project** — fan pixel art based on the Touhou Project universe (reworked `booru-touhoulat` set with 4-frame idle breathing and blinking).
+- **Moe-Counter** ([journey-ad/Moe-Counter](https://github.com/journey-ad/Moe-Counter)) — reworked open-source counter pixel sprites (`gelbooru` / `moebooru` style for *Neko Original*).
 
 ---
 
-## Лицензия
+## License / Лицензия
 
-Проект распространяется под лицензией [MIT](LICENSE).
+Licensed under the [MIT License](LICENSE).
