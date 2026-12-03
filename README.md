@@ -26,10 +26,10 @@
 - **Виджет `4×2`** для рабочего стола смартфона и экрана блокировки (в том числе через Samsung Good Lock → LockStar).
 - **Live-превью** в приложении с переключением темы персонажей, скорости анимации и оформления виджета.
 
-### Встроенный Bluetooth-прокси для Wear OS
-В приложение дополнительно встроена функция Bluetooth HTTP-прокси через Wearable `ChannelClient` (`:app` + `:wear`) для работы **Gemini** и других сетевых сервисов на часах без Wi-Fi.
+### Коннект часов с интернетом телефона по Bluetooth
+В приложении также осталась встроенная функция проброса интернета и VPN с телефона на часы по Bluetooth (через `ChannelClient`), чтобы на часах работал Gemini и другие сервисы без Wi-Fi.
 
-Полная документация и отдельная standalone-версия прокси с пресетами портов вынесены в отдельный репозиторий: **[https://github.com/pomka256/WearBTProxy](https://github.com/pomka256/WearBTProxy)**.
+Отдельное приложение для коннекта с часами и полная инструкция по настройке ушли в другой репозиторий: **[https://github.com/pomka256/WearBTProxy](https://github.com/pomka256/WearBTProxy)**.
 
 ## Релизы и сборка
 
@@ -64,10 +64,10 @@ Built with pure declarative **Watch Face Format v1** (`android:hasCode="false"`)
 - **Live Preview & Settings:** configure character theme, animation speed, and widget layout directly in the companion app.
 - **`4×2` Home & Lock Screen Widget:** works on the launcher home screen and lock screen (including Samsung Good Lock → LockStar).
 
-### Built-in Wear OS Bluetooth Proxy
-The app also includes a built-in Bluetooth HTTP proxy over Wearable `ChannelClient` (`:app` + `:wear`) so **Gemini** and other watch services can connect without Wi-Fi.
+### Phone-to-Watch Internet Bridge (Bluetooth)
+The app also still includes a built-in Bluetooth bridge (via `ChannelClient`) to share your phone's VPN/internet with the watch so Gemini and other apps work without Wi-Fi.
 
-Full documentation and the dedicated standalone version of the proxy are maintained in a separate repository: **[https://github.com/pomka256/WearBTProxy](https://github.com/pomka256/WearBTProxy)**.
+The standalone app for connecting your watch and the full setup guide have moved to a separate repository: **[https://github.com/pomka256/WearBTProxy](https://github.com/pomka256/WearBTProxy)**.
 
 ## Releases & Build
 
