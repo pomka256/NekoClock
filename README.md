@@ -31,6 +31,10 @@
 
 Отдельное приложение для коннекта с часами и полная инструкция по настройке ушли в другой репозиторий: **[https://github.com/pomka256/WearBTProxy](https://github.com/pomka256/WearBTProxy)**.
 
+## FAQ
+
+- **При первой установке Google Play Защита может предложить проверить APK** — это нормально для новых open-source приложений вне Google Play, нажмите **«Всё равно установить»** (в меню **«Подробнее»**) или **«Проверить»**.
+
 ## Релизы и сборка
 
 - **Готовые APK:** [Releases v1.0.0](https://github.com/pomka256/NekoClock/releases/tag/v1.0.0) (`NekoClock-WatchFace-v1.0.apk`, `NekoClock-Widget-v1.0.apk`, `NekoClock-WearProxy-v1.0.apk`).
@@ -68,6 +72,10 @@ Built with pure declarative **Watch Face Format v1** (`android:hasCode="false"`)
 The app also still includes a built-in Bluetooth bridge (via `ChannelClient`) to share your phone's VPN/internet with the watch so Gemini and other apps work without Wi-Fi.
 
 The standalone app for connecting your watch and the full setup guide have moved to a separate repository: **[https://github.com/pomka256/WearBTProxy](https://github.com/pomka256/WearBTProxy)**.
+
+## FAQ
+
+- **Google Play Protect may ask to scan the APK on first install** — this is normal for new open-source apps sideloaded outside Google Play. Tap **Install anyway** (under **More details**) or **Scan app**.
 
 ## Releases & Build
 
