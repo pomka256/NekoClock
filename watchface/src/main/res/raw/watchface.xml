@@ -73,14 +73,15 @@
    <Variant mode="AMBIENT" target="alpha" value="0" />
    <Condition>
     <Expressions>
-     <Expression name="act_show_h1"><![CDATA[[CONFIGURATION.leading_zero] == "TRUE" || ([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) >= 10]]></Expression>
+     <Expression name="act_show_h1"><![CDATA[[CONFIGURATION.leading_zero] == "TRUE" || floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) / 10) != 0]]></Expression>
     </Expressions>
     <Compare expression="act_show_h1">
      <Group name="act_h1" x="11" y="112" width="104" height="231" pivotX="0" pivotY="0">
       <Condition>
        <Expressions>
-        <Expression name="act_h1_c0"><![CDATA[([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) < 10]]></Expression>
-        <Expression name="act_h1_c1"><![CDATA[([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) < 20]]></Expression>
+        <Expression name="act_h1_c0"><![CDATA[floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) / 10) == 0]]></Expression>
+        <Expression name="act_h1_c1"><![CDATA[floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) / 10) == 1]]></Expression>
+        <Expression name="act_h1_c2"><![CDATA[floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) / 10) == 2]]></Expression>
        </Expressions>
        <Compare expression="act_h1_c0">
         <Group name="act_h1_d0" x="0" y="0" width="104" height="231">
@@ -194,7 +195,7 @@
          </ListConfiguration>
         </Group>
        </Compare>
-       <Default>
+       <Compare expression="act_h1_c2">
         <Group name="act_h1_d2" x="0" y="0" width="104" height="231">
          <ListConfiguration id="theme">
           <ListOption id="px_orig">
@@ -243,16 +244,16 @@
           </ListOption>
          </ListConfiguration>
         </Group>
-       </Default>
+       </Compare>
       </Condition>
      </Group>
     </Compare>
    </Condition>
    <Group name="act_h2" x="107" y="112" width="104" height="231" pivotX="0" pivotY="0">
-    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 107 : 32" />
-    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 112 : 98" />
-    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1346" />
-    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1342" />
+    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 107 : 32" />
+    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 112 : 98" />
+    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 1 : 1.1346" />
+    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 1 : 1.1342" />
     <Condition>
      <Expressions>
       <Expression name="act_h2_c0"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 0]]></Expression>
@@ -264,6 +265,7 @@
       <Expression name="act_h2_c6"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 6]]></Expression>
       <Expression name="act_h2_c7"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 7]]></Expression>
       <Expression name="act_h2_c8"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 8]]></Expression>
+      <Expression name="act_h2_c9"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 9]]></Expression>
      </Expressions>
      <Compare expression="act_h2_c0">
       <Group name="act_h2_d0" x="0" y="0" width="104" height="231">
@@ -735,7 +737,7 @@
        </ListConfiguration>
       </Group>
      </Compare>
-     <Default>
+     <Compare expression="act_h2_c9">
       <Group name="act_h2_d9" x="0" y="0" width="104" height="231">
        <ListConfiguration id="theme">
         <ListOption id="px_orig">
@@ -784,14 +786,14 @@
         </ListOption>
        </ListConfiguration>
       </Group>
-     </Default>
+     </Compare>
     </Condition>
    </Group>
    <Group name="act_colon" x="203" y="112" width="44" height="231" pivotX="0" pivotY="0">
-    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 203 : 144" />
-    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 112 : 98" />
-    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1364" />
-    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1342" />
+    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 203 : 144" />
+    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 112 : 98" />
+    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 1 : 1.1364" />
+    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 1 : 1.1342" />
     <Transform target="alpha" value="([SECOND] % 2 == 0) ? 255 : 90" />
     <ListConfiguration id="theme">
      <ListOption id="px_orig">
@@ -807,17 +809,18 @@
     </ListConfiguration>
    </Group>
    <Group name="act_m1" x="239" y="112" width="104" height="231" pivotX="0" pivotY="0">
-    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 239 : 188" />
-    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 112 : 98" />
-    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1346" />
-    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1342" />
+    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 239 : 188" />
+    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 112 : 98" />
+    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 1 : 1.1346" />
+    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 1 : 1.1342" />
     <Condition>
      <Expressions>
-      <Expression name="act_m1_c0"><![CDATA[[MINUTE] < 10]]></Expression>
-      <Expression name="act_m1_c1"><![CDATA[[MINUTE] < 20]]></Expression>
-      <Expression name="act_m1_c2"><![CDATA[[MINUTE] < 30]]></Expression>
-      <Expression name="act_m1_c3"><![CDATA[[MINUTE] < 40]]></Expression>
-      <Expression name="act_m1_c4"><![CDATA[[MINUTE] < 50]]></Expression>
+      <Expression name="act_m1_c0"><![CDATA[floor([MINUTE] / 10) == 0]]></Expression>
+      <Expression name="act_m1_c1"><![CDATA[floor([MINUTE] / 10) == 1]]></Expression>
+      <Expression name="act_m1_c2"><![CDATA[floor([MINUTE] / 10) == 2]]></Expression>
+      <Expression name="act_m1_c3"><![CDATA[floor([MINUTE] / 10) == 3]]></Expression>
+      <Expression name="act_m1_c4"><![CDATA[floor([MINUTE] / 10) == 4]]></Expression>
+      <Expression name="act_m1_c5"><![CDATA[floor([MINUTE] / 10) == 5]]></Expression>
      </Expressions>
      <Compare expression="act_m1_c0">
       <Group name="act_m1_d0" x="0" y="0" width="104" height="231">
@@ -1093,7 +1096,7 @@
        </ListConfiguration>
       </Group>
      </Compare>
-     <Default>
+     <Compare expression="act_m1_c5">
       <Group name="act_m1_d5" x="0" y="0" width="104" height="231">
        <ListConfiguration id="theme">
         <ListOption id="px_orig">
@@ -1138,14 +1141,14 @@
         </ListOption>
        </ListConfiguration>
       </Group>
-     </Default>
+     </Compare>
     </Condition>
    </Group>
    <Group name="act_m2" x="335" y="112" width="104" height="231" pivotX="0" pivotY="0">
-    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 335 : 300" />
-    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 112 : 98" />
-    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1346" />
-    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1342" />
+    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 335 : 300" />
+    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 112 : 98" />
+    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 1 : 1.1346" />
+    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 1 : 1.1342" />
     <Condition>
      <Expressions>
       <Expression name="act_m2_c0"><![CDATA[([MINUTE] % 10) == 0]]></Expression>
@@ -1157,6 +1160,7 @@
       <Expression name="act_m2_c6"><![CDATA[([MINUTE] % 10) == 6]]></Expression>
       <Expression name="act_m2_c7"><![CDATA[([MINUTE] % 10) == 7]]></Expression>
       <Expression name="act_m2_c8"><![CDATA[([MINUTE] % 10) == 8]]></Expression>
+      <Expression name="act_m2_c9"><![CDATA[([MINUTE] % 10) == 9]]></Expression>
      </Expressions>
      <Compare expression="act_m2_c0">
       <Group name="act_m2_d0" x="0" y="0" width="104" height="231">
@@ -1628,7 +1632,7 @@
        </ListConfiguration>
       </Group>
      </Compare>
-     <Default>
+     <Compare expression="act_m2_c9">
       <Group name="act_m2_d9" x="0" y="0" width="104" height="231">
        <ListConfiguration id="theme">
         <ListOption id="px_orig">
@@ -1677,7 +1681,7 @@
         </ListOption>
        </ListConfiguration>
       </Group>
-     </Default>
+     </Compare>
     </Condition>
    </Group>
   </Group>
@@ -1687,14 +1691,15 @@
    <Variant mode="AMBIENT" target="alpha" value="102" />
    <Condition>
     <Expressions>
-     <Expression name="amb_show_h1"><![CDATA[[CONFIGURATION.leading_zero] == "TRUE" || ([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) >= 10]]></Expression>
+     <Expression name="amb_show_h1"><![CDATA[[CONFIGURATION.leading_zero] == "TRUE" || floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) / 10) != 0]]></Expression>
     </Expressions>
     <Compare expression="amb_show_h1">
      <Group name="amb_h1" x="11" y="112" width="104" height="231" pivotX="0" pivotY="0">
       <Condition>
        <Expressions>
-        <Expression name="amb_h1_c0"><![CDATA[([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) < 10]]></Expression>
-        <Expression name="amb_h1_c1"><![CDATA[([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) < 20]]></Expression>
+        <Expression name="amb_h1_c0"><![CDATA[floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) / 10) == 0]]></Expression>
+        <Expression name="amb_h1_c1"><![CDATA[floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) / 10) == 1]]></Expression>
+        <Expression name="amb_h1_c2"><![CDATA[floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) / 10) == 2]]></Expression>
        </Expressions>
        <Compare expression="amb_h1_c0">
         <Group name="amb_h1_d0" x="0" y="0" width="104" height="231">
@@ -1728,7 +1733,7 @@
          </ListConfiguration>
         </Group>
        </Compare>
-       <Default>
+       <Compare expression="amb_h1_c2">
         <Group name="amb_h1_d2" x="0" y="0" width="104" height="231">
          <ListConfiguration id="theme">
           <ListOption id="px_orig">
@@ -1743,16 +1748,16 @@
           </ListOption>
          </ListConfiguration>
         </Group>
-       </Default>
+       </Compare>
       </Condition>
      </Group>
     </Compare>
    </Condition>
    <Group name="amb_h2" x="107" y="112" width="104" height="231" pivotX="0" pivotY="0">
-    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 107 : 32" />
-    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 112 : 98" />
-    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1346" />
-    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1342" />
+    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 107 : 32" />
+    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 112 : 98" />
+    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 1 : 1.1346" />
+    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 1 : 1.1342" />
     <Condition>
      <Expressions>
       <Expression name="amb_h2_c0"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 0]]></Expression>
@@ -1764,6 +1769,7 @@
       <Expression name="amb_h2_c6"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 6]]></Expression>
       <Expression name="amb_h2_c7"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 7]]></Expression>
       <Expression name="amb_h2_c8"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 8]]></Expression>
+      <Expression name="amb_h2_c9"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 9]]></Expression>
      </Expressions>
      <Compare expression="amb_h2_c0">
       <Group name="amb_h2_d0" x="0" y="0" width="104" height="231">
@@ -1909,7 +1915,7 @@
        </ListConfiguration>
       </Group>
      </Compare>
-     <Default>
+     <Compare expression="amb_h2_c9">
       <Group name="amb_h2_d9" x="0" y="0" width="104" height="231">
        <ListConfiguration id="theme">
         <ListOption id="px_orig">
@@ -1924,14 +1930,14 @@
         </ListOption>
        </ListConfiguration>
       </Group>
-     </Default>
+     </Compare>
     </Condition>
    </Group>
    <Group name="amb_colon" x="203" y="112" width="44" height="231" pivotX="0" pivotY="0">
-    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 203 : 144" />
-    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 112 : 98" />
-    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1364" />
-    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1342" />
+    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 203 : 144" />
+    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 112 : 98" />
+    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 1 : 1.1364" />
+    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 1 : 1.1342" />
     <ListConfiguration id="theme">
      <ListOption id="px_orig">
       <PartImage x="0" y="0" width="44" height="231">
@@ -1946,17 +1952,18 @@
     </ListConfiguration>
    </Group>
    <Group name="amb_m1" x="239" y="112" width="104" height="231" pivotX="0" pivotY="0">
-    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 239 : 188" />
-    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 112 : 98" />
-    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1346" />
-    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1342" />
+    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 239 : 188" />
+    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 112 : 98" />
+    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 1 : 1.1346" />
+    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 1 : 1.1342" />
     <Condition>
      <Expressions>
-      <Expression name="amb_m1_c0"><![CDATA[[MINUTE] < 10]]></Expression>
-      <Expression name="amb_m1_c1"><![CDATA[[MINUTE] < 20]]></Expression>
-      <Expression name="amb_m1_c2"><![CDATA[[MINUTE] < 30]]></Expression>
-      <Expression name="amb_m1_c3"><![CDATA[[MINUTE] < 40]]></Expression>
-      <Expression name="amb_m1_c4"><![CDATA[[MINUTE] < 50]]></Expression>
+      <Expression name="amb_m1_c0"><![CDATA[floor([MINUTE] / 10) == 0]]></Expression>
+      <Expression name="amb_m1_c1"><![CDATA[floor([MINUTE] / 10) == 1]]></Expression>
+      <Expression name="amb_m1_c2"><![CDATA[floor([MINUTE] / 10) == 2]]></Expression>
+      <Expression name="amb_m1_c3"><![CDATA[floor([MINUTE] / 10) == 3]]></Expression>
+      <Expression name="amb_m1_c4"><![CDATA[floor([MINUTE] / 10) == 4]]></Expression>
+      <Expression name="amb_m1_c5"><![CDATA[floor([MINUTE] / 10) == 5]]></Expression>
      </Expressions>
      <Compare expression="amb_m1_c0">
       <Group name="amb_m1_d0" x="0" y="0" width="104" height="231">
@@ -2038,7 +2045,7 @@
        </ListConfiguration>
       </Group>
      </Compare>
-     <Default>
+     <Compare expression="amb_m1_c5">
       <Group name="amb_m1_d5" x="0" y="0" width="104" height="231">
        <ListConfiguration id="theme">
         <ListOption id="px_orig">
@@ -2053,14 +2060,14 @@
         </ListOption>
        </ListConfiguration>
       </Group>
-     </Default>
+     </Compare>
     </Condition>
    </Group>
    <Group name="amb_m2" x="335" y="112" width="104" height="231" pivotX="0" pivotY="0">
-    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 335 : 300" />
-    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 112 : 98" />
-    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1346" />
-    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1342" />
+    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 335 : 300" />
+    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 112 : 98" />
+    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 1 : 1.1346" />
+    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])/10)!=0) ? 1 : 1.1342" />
     <Condition>
      <Expressions>
       <Expression name="amb_m2_c0"><![CDATA[([MINUTE] % 10) == 0]]></Expression>
@@ -2072,6 +2079,7 @@
       <Expression name="amb_m2_c6"><![CDATA[([MINUTE] % 10) == 6]]></Expression>
       <Expression name="amb_m2_c7"><![CDATA[([MINUTE] % 10) == 7]]></Expression>
       <Expression name="amb_m2_c8"><![CDATA[([MINUTE] % 10) == 8]]></Expression>
+      <Expression name="amb_m2_c9"><![CDATA[([MINUTE] % 10) == 9]]></Expression>
      </Expressions>
      <Compare expression="amb_m2_c0">
       <Group name="amb_m2_d0" x="0" y="0" width="104" height="231">
@@ -2217,7 +2225,7 @@
        </ListConfiguration>
       </Group>
      </Compare>
-     <Default>
+     <Compare expression="amb_m2_c9">
       <Group name="amb_m2_d9" x="0" y="0" width="104" height="231">
        <ListConfiguration id="theme">
         <ListOption id="px_orig">
@@ -2232,7 +2240,7 @@
         </ListOption>
        </ListConfiguration>
       </Group>
-     </Default>
+     </Compare>
     </Condition>
    </Group>
   </Group>

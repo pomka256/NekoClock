@@ -47,7 +47,7 @@ HP_X, HP_Y, HP_W, HP_H = 94, 362, 156, 30
 PCT_X, PCT_Y, PCT_W, PCT_H = HP_X + HP_W + 10, 356, 100, 42
 
 H_EXPR = '([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])'
-FOUR_EXPR = f'([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||{H_EXPR}&gt;=10)'
+FOUR_EXPR = f'([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||floor({H_EXPR}/10)!=0)'
 FPS_EXPR = '([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5))'
 
 LINES = []
@@ -166,9 +166,10 @@ def emit_shared_digit_slot(layer_tag, slot_name, x4, x3, scale_x, digit_cases, d
         add(f'<Compare expression="{slot_prefix}_c{d}">', lvl + 2)
         emit_digit_themes(slot_prefix, d, is_ambient, lvl + 3)
         add('</Compare>', lvl + 2)
-    add('<Default>', lvl + 2)
-    emit_digit_themes(slot_prefix, default_digit, is_ambient, lvl + 3)
-    add('</Default>', lvl + 2)
+    if default_digit is not None:
+        add('<Default>', lvl + 2)
+        emit_digit_themes(slot_prefix, default_digit, is_ambient, lvl + 3)
+        add('</Default>', lvl + 2)
     add('</Condition>', lvl + 1)
     add('</Group>', lvl)
 
@@ -207,25 +208,25 @@ def emit_clock_layer(layer_tag, is_ambient, lvl):
     x3_m1 = x3_col + C3_W + GAP_3               # 188
     x3_m2 = x3_m1 + D3_W + GAP_3                # 300
 
-    h1_cases = [(0, f'{H_EXPR} < 10'), (1, f'{H_EXPR} < 20')]
-    h_mod_cases = [(d, f'({H_EXPR} % 10) == {d}') for d in range(9)]
-    m1_cases = [(d, f'[MINUTE] < {(d + 1) * 10}') for d in range(5)]
-    m2_cases = [(d, f'([MINUTE] % 10) == {d}') for d in range(9)]
+    h1_cases = [(d, f'floor({H_EXPR} / 10) == {d}') for d in range(3)]
+    h_mod_cases = [(d, f'({H_EXPR} % 10) == {d}') for d in range(10)]
+    m1_cases = [(d, f'floor([MINUTE] / 10) == {d}') for d in range(6)]
+    m2_cases = [(d, f'([MINUTE] % 10) == {d}') for d in range(10)]
 
     # Leading hour digit (only enabled in 4-digit mode)
     add('<Condition>', lvl)
     add('<Expressions>', lvl + 1)
-    add(f'<Expression name="{layer_tag}_show_h1"><![CDATA[[CONFIGURATION.leading_zero] == "TRUE" || {H_EXPR} >= 10]]></Expression>', lvl + 2)
+    add(f'<Expression name="{layer_tag}_show_h1"><![CDATA[[CONFIGURATION.leading_zero] == "TRUE" || floor({H_EXPR} / 10) != 0]]></Expression>', lvl + 2)
     add('</Expressions>', lvl + 1)
     add(f'<Compare expression="{layer_tag}_show_h1">', lvl + 1)
-    emit_shared_digit_slot(layer_tag, 'h1', x4_h1, None, '1', h1_cases, 2, is_ambient, lvl + 2)
+    emit_shared_digit_slot(layer_tag, 'h1', x4_h1, None, '1', h1_cases, None, is_ambient, lvl + 2)
     add('</Compare>', lvl + 1)
     add('</Condition>', lvl)
 
-    emit_shared_digit_slot(layer_tag, 'h2', x4_h2, x3_h2, SCALE_D_X, h_mod_cases, 9, is_ambient, lvl)
+    emit_shared_digit_slot(layer_tag, 'h2', x4_h2, x3_h2, SCALE_D_X, h_mod_cases, None, is_ambient, lvl)
     emit_shared_colon(layer_tag, x4_col, x3_col, is_ambient, lvl)
-    emit_shared_digit_slot(layer_tag, 'm1', x4_m1, x3_m1, SCALE_D_X, m1_cases, 5, is_ambient, lvl)
-    emit_shared_digit_slot(layer_tag, 'm2', x4_m2, x3_m2, SCALE_D_X, m2_cases, 9, is_ambient, lvl)
+    emit_shared_digit_slot(layer_tag, 'm1', x4_m1, x3_m1, SCALE_D_X, m1_cases, None, is_ambient, lvl)
+    emit_shared_digit_slot(layer_tag, 'm2', x4_m2, x3_m2, SCALE_D_X, m2_cases, None, is_ambient, lvl)
 
 
 def emit_hp_bar(is_light_bg, is_ambient, lvl):
