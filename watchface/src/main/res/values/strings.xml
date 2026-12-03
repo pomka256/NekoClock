@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">NekoClock Pixel</string>
+
+    <string name="cfg_theme_title">Тема персонажей</string>
+    <string name="cfg_theme_neko_orig">Neko Original</string>
+    <string name="cfg_theme_touhou">Touhou</string>
+
+    <string name="cfg_bg_title">Цвет фона</string>
+    <string name="cfg_bg_black">Black</string>
+    <string name="cfg_bg_night">Night</string>
+    <string name="cfg_bg_plum">Plum</string>
+    <string name="cfg_bg_sky">Sky</string>
+    <string name="cfg_bg_moss">Moss</string>
+
+    <string name="cfg_info_title">Стиль инфо-блоков</string>
+    <string name="cfg_info_pixel">Пиксель-арт (Дата + HP-батарея)</string>
+    <string name="cfg_info_clean">Только персонажи (Clean)</string>
+    <string name="cfg_info_complications">Свободные виджеты (Complications)</string>
+
+    <string name="cfg_leading_zero_title">Ведущий ноль в часах</string>
+
+    <string name="cfg_speed_title">Скорость анимации</string>
+    <string name="cfg_speed_slow">Медленно</string>
+    <string name="cfg_speed_normal">Обычная</string>
+    <string name="cfg_speed_fast">Быстро</string>
+
+    <string name="slot_top_name">Верхний виджет</string>
+    <string name="slot_bottom_name">Нижний виджет</string>
+    <string name="slot_left_name">Левый доп. слот</string>
+    <string name="slot_right_name">Правый доп. слот</string>
+</resources>

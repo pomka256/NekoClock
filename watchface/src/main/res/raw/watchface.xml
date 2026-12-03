@@ -1,0 +1,3075 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+ <UserConfigurations>
+  <ListConfiguration id="theme" displayName="cfg_theme_title" defaultValue="px_orig">
+   <ListOption id="px_orig" displayName="cfg_theme_neko_orig" />
+   <ListOption id="px_touhou" displayName="cfg_theme_touhou" />
+  </ListConfiguration>
+
+  <ListConfiguration id="bg_color" displayName="cfg_bg_title" defaultValue="plum">
+   <ListOption id="black" displayName="cfg_bg_black" />
+   <ListOption id="night" displayName="cfg_bg_night" />
+   <ListOption id="plum" displayName="cfg_bg_plum" />
+   <ListOption id="sky" displayName="cfg_bg_sky" />
+   <ListOption id="moss" displayName="cfg_bg_moss" />
+  </ListConfiguration>
+
+  <ListConfiguration id="info_style" displayName="cfg_info_title" defaultValue="pixel_info">
+   <ListOption id="pixel_info" displayName="cfg_info_pixel" />
+   <ListOption id="clean" displayName="cfg_info_clean" />
+   <ListOption id="complications" displayName="cfg_info_complications" />
+  </ListConfiguration>
+
+  <BooleanConfiguration id="leading_zero" displayName="cfg_leading_zero_title" defaultValue="TRUE" />
+
+  <ListConfiguration id="anim_speed" displayName="cfg_speed_title" defaultValue="normal">
+   <ListOption id="slow" displayName="cfg_speed_slow" />
+   <ListOption id="normal" displayName="cfg_speed_normal" />
+   <ListOption id="fast" displayName="cfg_speed_fast" />
+  </ListConfiguration>
+ </UserConfigurations>
+
+ <Scene backgroundColor="#FF000000">
+  <!-- Background fill (forced black in AMBIENT) -->
+  <Group name="bg_layer" x="0" y="0" width="450" height="450" alpha="255">
+   <Variant mode="AMBIENT" target="alpha" value="0" />
+   <ListConfiguration id="bg_color">
+    <ListOption id="black">
+     <Group name="bg_opt_black" x="0" y="0" width="1" height="1" />
+    </ListOption>
+    <ListOption id="night">
+     <PartDraw x="0" y="0" width="450" height="450">
+      <Rectangle x="0" y="0" width="450" height="450">
+       <Fill color="#FF0D1326" />
+      </Rectangle>
+     </PartDraw>
+    </ListOption>
+    <ListOption id="plum">
+     <PartDraw x="0" y="0" width="450" height="450">
+      <Rectangle x="0" y="0" width="450" height="450">
+       <Fill color="#FF24112B" />
+      </Rectangle>
+     </PartDraw>
+    </ListOption>
+    <ListOption id="sky">
+     <PartDraw x="0" y="0" width="450" height="450">
+      <Rectangle x="0" y="0" width="450" height="450">
+       <Fill color="#FFCBE5F6" />
+      </Rectangle>
+     </PartDraw>
+    </ListOption>
+    <ListOption id="moss">
+     <PartDraw x="0" y="0" width="450" height="450">
+      <Rectangle x="0" y="0" width="450" height="450">
+       <Fill color="#FFD3EAD8" />
+      </Rectangle>
+     </PartDraw>
+    </ListOption>
+   </ListConfiguration>
+  </Group>
+
+  <!-- Central Animated Pixel Clock Characters: Active Layer (hidden in AMBIENT) -->
+  <Group name="clock_active_layer" x="0" y="0" width="450" height="450" alpha="255">
+   <Variant mode="AMBIENT" target="alpha" value="0" />
+   <Condition>
+    <Expressions>
+     <Expression name="act_show_h1"><![CDATA[[CONFIGURATION.leading_zero] == "TRUE" || ([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) >= 10]]></Expression>
+    </Expressions>
+    <Compare expression="act_show_h1">
+     <Group name="act_h1" x="11" y="112" width="104" height="231" pivotX="0" pivotY="0">
+      <Condition>
+       <Expressions>
+        <Expression name="act_h1_c0"><![CDATA[([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) < 10]]></Expression>
+        <Expression name="act_h1_c1"><![CDATA[([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) < 20]]></Expression>
+       </Expressions>
+       <Compare expression="act_h1_c0">
+        <Group name="act_h1_d0" x="0" y="0" width="104" height="231">
+         <ListConfiguration id="theme">
+          <ListOption id="px_orig">
+           <Group name="act_h1_d0_px_orig" x="0" y="0" width="104" height="231">
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 0)?255:0" />
+             <Image resource="px_orig_0_00" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==1||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==9)?255:0" />
+             <Image resource="px_orig_0_01" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==2||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==8)?255:0" />
+             <Image resource="px_orig_0_02" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==7)?255:0" />
+             <Image resource="px_orig_0_03" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==4||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==6)?255:0" />
+             <Image resource="px_orig_0_04" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 5)?255:0" />
+             <Image resource="px_orig_0_05" />
+            </PartImage>
+           </Group>
+          </ListOption>
+          <ListOption id="px_touhou">
+           <Group name="act_h1_d0_px_touhou" x="0" y="0" width="104" height="231">
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+             <Image resource="px_touhou_0_00" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+             <Image resource="px_touhou_0_01" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+             <Image resource="px_touhou_0_02" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+             <Image resource="px_touhou_0_03" />
+            </PartImage>
+           </Group>
+          </ListOption>
+         </ListConfiguration>
+        </Group>
+       </Compare>
+       <Compare expression="act_h1_c1">
+        <Group name="act_h1_d1" x="0" y="0" width="104" height="231">
+         <ListConfiguration id="theme">
+          <ListOption id="px_orig">
+           <Group name="act_h1_d1_px_orig" x="0" y="0" width="104" height="231">
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==5)?255:0" />
+             <Image resource="px_orig_1_00" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 1)?255:0" />
+             <Image resource="px_orig_1_01" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 2)?255:0" />
+             <Image resource="px_orig_1_02" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 3)?255:0" />
+             <Image resource="px_orig_1_03" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 4)?255:0" />
+             <Image resource="px_orig_1_04" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==6||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==8)?255:0" />
+             <Image resource="px_orig_1_06" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 7)?255:0" />
+             <Image resource="px_orig_1_07" />
+            </PartImage>
+           </Group>
+          </ListOption>
+          <ListOption id="px_touhou">
+           <Group name="act_h1_d1_px_touhou" x="0" y="0" width="104" height="231">
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+             <Image resource="px_touhou_1_00" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+             <Image resource="px_touhou_1_01" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+             <Image resource="px_touhou_1_02" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+             <Image resource="px_touhou_1_03" />
+            </PartImage>
+           </Group>
+          </ListOption>
+         </ListConfiguration>
+        </Group>
+       </Compare>
+       <Default>
+        <Group name="act_h1_d2" x="0" y="0" width="104" height="231">
+         <ListConfiguration id="theme">
+          <ListOption id="px_orig">
+           <Group name="act_h1_d2_px_orig" x="0" y="0" width="104" height="231">
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==2)?255:0" />
+             <Image resource="px_orig_2_00" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 1)?255:0" />
+             <Image resource="px_orig_2_01" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==8)?255:0" />
+             <Image resource="px_orig_2_03" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==4||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==7)?255:0" />
+             <Image resource="px_orig_2_04" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="(((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)&gt;=5&amp;&amp;(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)&lt;=6))?255:0" />
+             <Image resource="px_orig_2_05" />
+            </PartImage>
+           </Group>
+          </ListOption>
+          <ListOption id="px_touhou">
+           <Group name="act_h1_d2_px_touhou" x="0" y="0" width="104" height="231">
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+             <Image resource="px_touhou_2_00" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+             <Image resource="px_touhou_2_01" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+             <Image resource="px_touhou_2_02" />
+            </PartImage>
+            <PartImage x="0" y="0" width="104" height="231">
+             <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+             <Image resource="px_touhou_2_03" />
+            </PartImage>
+           </Group>
+          </ListOption>
+         </ListConfiguration>
+        </Group>
+       </Default>
+      </Condition>
+     </Group>
+    </Compare>
+   </Condition>
+   <Group name="act_h2" x="107" y="112" width="104" height="231" pivotX="0" pivotY="0">
+    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 107 : 32" />
+    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 112 : 98" />
+    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1346" />
+    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1342" />
+    <Condition>
+     <Expressions>
+      <Expression name="act_h2_c0"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 0]]></Expression>
+      <Expression name="act_h2_c1"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 1]]></Expression>
+      <Expression name="act_h2_c2"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 2]]></Expression>
+      <Expression name="act_h2_c3"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 3]]></Expression>
+      <Expression name="act_h2_c4"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 4]]></Expression>
+      <Expression name="act_h2_c5"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 5]]></Expression>
+      <Expression name="act_h2_c6"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 6]]></Expression>
+      <Expression name="act_h2_c7"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 7]]></Expression>
+      <Expression name="act_h2_c8"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 8]]></Expression>
+     </Expressions>
+     <Compare expression="act_h2_c0">
+      <Group name="act_h2_d0" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_h2_d0_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 0)?255:0" />
+           <Image resource="px_orig_0_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==1||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==9)?255:0" />
+           <Image resource="px_orig_0_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==2||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==8)?255:0" />
+           <Image resource="px_orig_0_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==7)?255:0" />
+           <Image resource="px_orig_0_03" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==4||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==6)?255:0" />
+           <Image resource="px_orig_0_04" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 5)?255:0" />
+           <Image resource="px_orig_0_05" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_h2_d0_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_0_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_0_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_0_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_0_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_h2_c1">
+      <Group name="act_h2_d1" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_h2_d1_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==5)?255:0" />
+           <Image resource="px_orig_1_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 1)?255:0" />
+           <Image resource="px_orig_1_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 2)?255:0" />
+           <Image resource="px_orig_1_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 3)?255:0" />
+           <Image resource="px_orig_1_03" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 4)?255:0" />
+           <Image resource="px_orig_1_04" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==6||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==8)?255:0" />
+           <Image resource="px_orig_1_06" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 7)?255:0" />
+           <Image resource="px_orig_1_07" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_h2_d1_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_1_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_1_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_1_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_1_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_h2_c2">
+      <Group name="act_h2_d2" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_h2_d2_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==2)?255:0" />
+           <Image resource="px_orig_2_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 1)?255:0" />
+           <Image resource="px_orig_2_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==8)?255:0" />
+           <Image resource="px_orig_2_03" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==4||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==7)?255:0" />
+           <Image resource="px_orig_2_04" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="(((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)&gt;=5&amp;&amp;(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)&lt;=6))?255:0" />
+           <Image resource="px_orig_2_05" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_h2_d2_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_2_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_2_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_2_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_2_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_h2_c3">
+      <Group name="act_h2_d3" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_h2_d3_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12) == 0)?255:0" />
+           <Image resource="px_orig_3_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==1||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==11)?255:0" />
+           <Image resource="px_orig_3_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==2||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==4||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==8||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==10)?255:0" />
+           <Image resource="px_orig_3_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==9)?255:0" />
+           <Image resource="px_orig_3_03" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==5||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==7)?255:0" />
+           <Image resource="px_orig_3_05" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12) == 6)?255:0" />
+           <Image resource="px_orig_3_06" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_h2_d3_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_3_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_3_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_3_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_3_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_h2_c4">
+      <Group name="act_h2_d4" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_h2_d4_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==2)?255:0" />
+           <Image resource="px_orig_4_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 1)?255:0" />
+           <Image resource="px_orig_4_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==9)?255:0" />
+           <Image resource="px_orig_4_03" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==4||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==8)?255:0" />
+           <Image resource="px_orig_4_04" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 5)?255:0" />
+           <Image resource="px_orig_4_05" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 6)?255:0" />
+           <Image resource="px_orig_4_06" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 7)?255:0" />
+           <Image resource="px_orig_4_07" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_h2_d4_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_4_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_4_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_4_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_4_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_h2_c5">
+      <Group name="act_h2_d5" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_h2_d5_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==4)?255:0" />
+           <Image resource="px_orig_5_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==1||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==5||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==7)?255:0" />
+           <Image resource="px_orig_5_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8) == 2)?255:0" />
+           <Image resource="px_orig_5_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8) == 6)?255:0" />
+           <Image resource="px_orig_5_06" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_h2_d5_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_5_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_5_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_5_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_5_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_h2_c6">
+      <Group name="act_h2_d6" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_h2_d6_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==5)?255:0" />
+           <Image resource="px_orig_6_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==1||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==8)?255:0" />
+           <Image resource="px_orig_6_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 2)?255:0" />
+           <Image resource="px_orig_6_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 4)?255:0" />
+           <Image resource="px_orig_6_04" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 6)?255:0" />
+           <Image resource="px_orig_6_06" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 7)?255:0" />
+           <Image resource="px_orig_6_07" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_h2_d6_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_6_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_6_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_6_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_6_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_h2_c7">
+      <Group name="act_h2_d7" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_h2_d7_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 0)?255:0" />
+           <Image resource="px_orig_7_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 1)?255:0" />
+           <Image resource="px_orig_7_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==2||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==4||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==6)?255:0" />
+           <Image resource="px_orig_7_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==7)?255:0" />
+           <Image resource="px_orig_7_03" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 5)?255:0" />
+           <Image resource="px_orig_7_05" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 8)?255:0" />
+           <Image resource="px_orig_7_08" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_h2_d7_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_7_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_7_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_7_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_7_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_h2_c8">
+      <Group name="act_h2_d8" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_h2_d8_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%6)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%6)==3)?255:0" />
+           <Image resource="px_orig_8_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%6)==1||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%6)==4)?255:0" />
+           <Image resource="px_orig_8_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%6)==2||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%6)==5)?255:0" />
+           <Image resource="px_orig_8_02" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_h2_d8_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_8_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_8_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_8_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_8_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Default>
+      <Group name="act_h2_d9" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_h2_d9_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==4)?255:0" />
+           <Image resource="px_orig_9_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==1||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==3)?255:0" />
+           <Image resource="px_orig_9_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8) == 2)?255:0" />
+           <Image resource="px_orig_9_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==5||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==7)?255:0" />
+           <Image resource="px_orig_9_05" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8) == 6)?255:0" />
+           <Image resource="px_orig_9_06" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_h2_d9_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_9_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_9_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_9_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_9_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Default>
+    </Condition>
+   </Group>
+   <Group name="act_colon" x="203" y="112" width="44" height="231" pivotX="0" pivotY="0">
+    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 203 : 144" />
+    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 112 : 98" />
+    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1364" />
+    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1342" />
+    <Transform target="alpha" value="([SECOND] % 2 == 0) ? 255 : 90" />
+    <ListConfiguration id="theme">
+     <ListOption id="px_orig">
+      <PartImage x="0" y="0" width="44" height="231">
+       <Image resource="px_orig_colon_00" />
+      </PartImage>
+     </ListOption>
+     <ListOption id="px_touhou">
+      <PartImage x="0" y="0" width="44" height="231">
+       <Image resource="px_touhou_colon_00" />
+      </PartImage>
+     </ListOption>
+    </ListConfiguration>
+   </Group>
+   <Group name="act_m1" x="239" y="112" width="104" height="231" pivotX="0" pivotY="0">
+    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 239 : 188" />
+    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 112 : 98" />
+    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1346" />
+    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1342" />
+    <Condition>
+     <Expressions>
+      <Expression name="act_m1_c0"><![CDATA[[MINUTE] < 10]]></Expression>
+      <Expression name="act_m1_c1"><![CDATA[[MINUTE] < 20]]></Expression>
+      <Expression name="act_m1_c2"><![CDATA[[MINUTE] < 30]]></Expression>
+      <Expression name="act_m1_c3"><![CDATA[[MINUTE] < 40]]></Expression>
+      <Expression name="act_m1_c4"><![CDATA[[MINUTE] < 50]]></Expression>
+     </Expressions>
+     <Compare expression="act_m1_c0">
+      <Group name="act_m1_d0" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_m1_d0_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 0)?255:0" />
+           <Image resource="px_orig_0_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==1||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==9)?255:0" />
+           <Image resource="px_orig_0_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==2||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==8)?255:0" />
+           <Image resource="px_orig_0_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==7)?255:0" />
+           <Image resource="px_orig_0_03" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==4||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==6)?255:0" />
+           <Image resource="px_orig_0_04" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 5)?255:0" />
+           <Image resource="px_orig_0_05" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_m1_d0_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_0_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_0_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_0_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_0_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_m1_c1">
+      <Group name="act_m1_d1" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_m1_d1_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==5)?255:0" />
+           <Image resource="px_orig_1_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 1)?255:0" />
+           <Image resource="px_orig_1_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 2)?255:0" />
+           <Image resource="px_orig_1_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 3)?255:0" />
+           <Image resource="px_orig_1_03" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 4)?255:0" />
+           <Image resource="px_orig_1_04" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==6||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==8)?255:0" />
+           <Image resource="px_orig_1_06" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 7)?255:0" />
+           <Image resource="px_orig_1_07" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_m1_d1_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_1_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_1_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_1_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_1_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_m1_c2">
+      <Group name="act_m1_d2" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_m1_d2_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==2)?255:0" />
+           <Image resource="px_orig_2_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 1)?255:0" />
+           <Image resource="px_orig_2_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==8)?255:0" />
+           <Image resource="px_orig_2_03" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==4||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==7)?255:0" />
+           <Image resource="px_orig_2_04" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="(((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)&gt;=5&amp;&amp;(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)&lt;=6))?255:0" />
+           <Image resource="px_orig_2_05" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_m1_d2_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_2_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_2_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_2_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_2_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_m1_c3">
+      <Group name="act_m1_d3" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_m1_d3_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12) == 0)?255:0" />
+           <Image resource="px_orig_3_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==1||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==11)?255:0" />
+           <Image resource="px_orig_3_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==2||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==4||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==8||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==10)?255:0" />
+           <Image resource="px_orig_3_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==9)?255:0" />
+           <Image resource="px_orig_3_03" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==5||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==7)?255:0" />
+           <Image resource="px_orig_3_05" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12) == 6)?255:0" />
+           <Image resource="px_orig_3_06" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_m1_d3_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_3_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_3_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_3_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_3_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_m1_c4">
+      <Group name="act_m1_d4" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_m1_d4_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==2)?255:0" />
+           <Image resource="px_orig_4_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 1)?255:0" />
+           <Image resource="px_orig_4_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==9)?255:0" />
+           <Image resource="px_orig_4_03" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==4||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==8)?255:0" />
+           <Image resource="px_orig_4_04" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 5)?255:0" />
+           <Image resource="px_orig_4_05" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 6)?255:0" />
+           <Image resource="px_orig_4_06" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 7)?255:0" />
+           <Image resource="px_orig_4_07" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_m1_d4_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_4_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_4_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_4_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_4_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Default>
+      <Group name="act_m1_d5" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_m1_d5_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==4)?255:0" />
+           <Image resource="px_orig_5_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==1||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==5||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==7)?255:0" />
+           <Image resource="px_orig_5_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8) == 2)?255:0" />
+           <Image resource="px_orig_5_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8) == 6)?255:0" />
+           <Image resource="px_orig_5_06" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_m1_d5_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_5_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_5_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_5_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_5_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Default>
+    </Condition>
+   </Group>
+   <Group name="act_m2" x="335" y="112" width="104" height="231" pivotX="0" pivotY="0">
+    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 335 : 300" />
+    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 112 : 98" />
+    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1346" />
+    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1342" />
+    <Condition>
+     <Expressions>
+      <Expression name="act_m2_c0"><![CDATA[([MINUTE] % 10) == 0]]></Expression>
+      <Expression name="act_m2_c1"><![CDATA[([MINUTE] % 10) == 1]]></Expression>
+      <Expression name="act_m2_c2"><![CDATA[([MINUTE] % 10) == 2]]></Expression>
+      <Expression name="act_m2_c3"><![CDATA[([MINUTE] % 10) == 3]]></Expression>
+      <Expression name="act_m2_c4"><![CDATA[([MINUTE] % 10) == 4]]></Expression>
+      <Expression name="act_m2_c5"><![CDATA[([MINUTE] % 10) == 5]]></Expression>
+      <Expression name="act_m2_c6"><![CDATA[([MINUTE] % 10) == 6]]></Expression>
+      <Expression name="act_m2_c7"><![CDATA[([MINUTE] % 10) == 7]]></Expression>
+      <Expression name="act_m2_c8"><![CDATA[([MINUTE] % 10) == 8]]></Expression>
+     </Expressions>
+     <Compare expression="act_m2_c0">
+      <Group name="act_m2_d0" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_m2_d0_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 0)?255:0" />
+           <Image resource="px_orig_0_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==1||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==9)?255:0" />
+           <Image resource="px_orig_0_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==2||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==8)?255:0" />
+           <Image resource="px_orig_0_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==7)?255:0" />
+           <Image resource="px_orig_0_03" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==4||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==6)?255:0" />
+           <Image resource="px_orig_0_04" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 5)?255:0" />
+           <Image resource="px_orig_0_05" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_m2_d0_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_0_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_0_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_0_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_0_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_m2_c1">
+      <Group name="act_m2_d1" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_m2_d1_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==5)?255:0" />
+           <Image resource="px_orig_1_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 1)?255:0" />
+           <Image resource="px_orig_1_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 2)?255:0" />
+           <Image resource="px_orig_1_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 3)?255:0" />
+           <Image resource="px_orig_1_03" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 4)?255:0" />
+           <Image resource="px_orig_1_04" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==6||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==8)?255:0" />
+           <Image resource="px_orig_1_06" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 7)?255:0" />
+           <Image resource="px_orig_1_07" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_m2_d1_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_1_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_1_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_1_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_1_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_m2_c2">
+      <Group name="act_m2_d2" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_m2_d2_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==2)?255:0" />
+           <Image resource="px_orig_2_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 1)?255:0" />
+           <Image resource="px_orig_2_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==8)?255:0" />
+           <Image resource="px_orig_2_03" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==4||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==7)?255:0" />
+           <Image resource="px_orig_2_04" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="(((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)&gt;=5&amp;&amp;(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)&lt;=6))?255:0" />
+           <Image resource="px_orig_2_05" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_m2_d2_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_2_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_2_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_2_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_2_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_m2_c3">
+      <Group name="act_m2_d3" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_m2_d3_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12) == 0)?255:0" />
+           <Image resource="px_orig_3_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==1||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==11)?255:0" />
+           <Image resource="px_orig_3_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==2||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==4||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==8||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==10)?255:0" />
+           <Image resource="px_orig_3_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==9)?255:0" />
+           <Image resource="px_orig_3_03" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==5||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12)==7)?255:0" />
+           <Image resource="px_orig_3_05" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%12) == 6)?255:0" />
+           <Image resource="px_orig_3_06" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_m2_d3_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_3_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_3_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_3_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_3_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_m2_c4">
+      <Group name="act_m2_d4" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_m2_d4_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==2)?255:0" />
+           <Image resource="px_orig_4_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 1)?255:0" />
+           <Image resource="px_orig_4_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==9)?255:0" />
+           <Image resource="px_orig_4_03" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==4||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10)==8)?255:0" />
+           <Image resource="px_orig_4_04" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 5)?255:0" />
+           <Image resource="px_orig_4_05" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 6)?255:0" />
+           <Image resource="px_orig_4_06" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%10) == 7)?255:0" />
+           <Image resource="px_orig_4_07" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_m2_d4_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_4_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_4_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_4_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_4_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_m2_c5">
+      <Group name="act_m2_d5" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_m2_d5_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==4)?255:0" />
+           <Image resource="px_orig_5_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==1||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==5||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==7)?255:0" />
+           <Image resource="px_orig_5_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8) == 2)?255:0" />
+           <Image resource="px_orig_5_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8) == 6)?255:0" />
+           <Image resource="px_orig_5_06" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_m2_d5_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_5_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_5_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_5_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_5_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_m2_c6">
+      <Group name="act_m2_d6" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_m2_d6_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==5)?255:0" />
+           <Image resource="px_orig_6_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==1||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==8)?255:0" />
+           <Image resource="px_orig_6_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 2)?255:0" />
+           <Image resource="px_orig_6_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 4)?255:0" />
+           <Image resource="px_orig_6_04" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 6)?255:0" />
+           <Image resource="px_orig_6_06" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 7)?255:0" />
+           <Image resource="px_orig_6_07" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_m2_d6_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_6_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_6_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_6_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_6_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_m2_c7">
+      <Group name="act_m2_d7" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_m2_d7_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 0)?255:0" />
+           <Image resource="px_orig_7_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 1)?255:0" />
+           <Image resource="px_orig_7_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==2||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==4||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==6)?255:0" />
+           <Image resource="px_orig_7_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==3||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9)==7)?255:0" />
+           <Image resource="px_orig_7_03" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 5)?255:0" />
+           <Image resource="px_orig_7_05" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%9) == 8)?255:0" />
+           <Image resource="px_orig_7_08" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_m2_d7_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_7_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_7_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_7_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_7_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="act_m2_c8">
+      <Group name="act_m2_d8" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_m2_d8_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%6)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%6)==3)?255:0" />
+           <Image resource="px_orig_8_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%6)==1||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%6)==4)?255:0" />
+           <Image resource="px_orig_8_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%6)==2||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%6)==5)?255:0" />
+           <Image resource="px_orig_8_02" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_m2_d8_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_8_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_8_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_8_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_8_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Default>
+      <Group name="act_m2_d9" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <Group name="act_m2_d9_px_orig" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==0||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==4)?255:0" />
+           <Image resource="px_orig_9_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==1||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==3)?255:0" />
+           <Image resource="px_orig_9_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8) == 2)?255:0" />
+           <Image resource="px_orig_9_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==5||(floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8)==7)?255:0" />
+           <Image resource="px_orig_9_05" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%8) == 6)?255:0" />
+           <Image resource="px_orig_9_06" />
+          </PartImage>
+         </Group>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <Group name="act_m2_d9_px_touhou" x="0" y="0" width="104" height="231">
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 0)?255:0" />
+           <Image resource="px_touhou_9_00" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 1)?255:0" />
+           <Image resource="px_touhou_9_01" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 2)?255:0" />
+           <Image resource="px_touhou_9_02" />
+          </PartImage>
+          <PartImage x="0" y="0" width="104" height="231">
+           <Transform target="alpha" value="((floor(([MINUTE]*60+[SECOND_MILLISECOND])*([CONFIGURATION.anim_speed]==&quot;slow&quot;?3:([CONFIGURATION.anim_speed]==&quot;fast&quot;?9:5)))%4) == 3)?255:0" />
+           <Image resource="px_touhou_9_03" />
+          </PartImage>
+         </Group>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Default>
+    </Condition>
+   </Group>
+  </Group>
+
+  <!-- Central Static Pixel Clock Characters: Ambient Layer (40% alpha in AMBIENT) -->
+  <Group name="clock_ambient_layer" x="0" y="0" width="450" height="450" alpha="0">
+   <Variant mode="AMBIENT" target="alpha" value="102" />
+   <Condition>
+    <Expressions>
+     <Expression name="amb_show_h1"><![CDATA[[CONFIGURATION.leading_zero] == "TRUE" || ([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) >= 10]]></Expression>
+    </Expressions>
+    <Compare expression="amb_show_h1">
+     <Group name="amb_h1" x="11" y="112" width="104" height="231" pivotX="0" pivotY="0">
+      <Condition>
+       <Expressions>
+        <Expression name="amb_h1_c0"><![CDATA[([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) < 10]]></Expression>
+        <Expression name="amb_h1_c1"><![CDATA[([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) < 20]]></Expression>
+       </Expressions>
+       <Compare expression="amb_h1_c0">
+        <Group name="amb_h1_d0" x="0" y="0" width="104" height="231">
+         <ListConfiguration id="theme">
+          <ListOption id="px_orig">
+           <PartImage x="0" y="0" width="104" height="231">
+            <Image resource="px_orig_0_00" />
+           </PartImage>
+          </ListOption>
+          <ListOption id="px_touhou">
+           <PartImage x="0" y="0" width="104" height="231">
+            <Image resource="px_touhou_0_00" />
+           </PartImage>
+          </ListOption>
+         </ListConfiguration>
+        </Group>
+       </Compare>
+       <Compare expression="amb_h1_c1">
+        <Group name="amb_h1_d1" x="0" y="0" width="104" height="231">
+         <ListConfiguration id="theme">
+          <ListOption id="px_orig">
+           <PartImage x="0" y="0" width="104" height="231">
+            <Image resource="px_orig_1_00" />
+           </PartImage>
+          </ListOption>
+          <ListOption id="px_touhou">
+           <PartImage x="0" y="0" width="104" height="231">
+            <Image resource="px_touhou_1_00" />
+           </PartImage>
+          </ListOption>
+         </ListConfiguration>
+        </Group>
+       </Compare>
+       <Default>
+        <Group name="amb_h1_d2" x="0" y="0" width="104" height="231">
+         <ListConfiguration id="theme">
+          <ListOption id="px_orig">
+           <PartImage x="0" y="0" width="104" height="231">
+            <Image resource="px_orig_2_00" />
+           </PartImage>
+          </ListOption>
+          <ListOption id="px_touhou">
+           <PartImage x="0" y="0" width="104" height="231">
+            <Image resource="px_touhou_2_00" />
+           </PartImage>
+          </ListOption>
+         </ListConfiguration>
+        </Group>
+       </Default>
+      </Condition>
+     </Group>
+    </Compare>
+   </Condition>
+   <Group name="amb_h2" x="107" y="112" width="104" height="231" pivotX="0" pivotY="0">
+    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 107 : 32" />
+    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 112 : 98" />
+    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1346" />
+    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1342" />
+    <Condition>
+     <Expressions>
+      <Expression name="amb_h2_c0"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 0]]></Expression>
+      <Expression name="amb_h2_c1"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 1]]></Expression>
+      <Expression name="amb_h2_c2"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 2]]></Expression>
+      <Expression name="amb_h2_c3"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 3]]></Expression>
+      <Expression name="amb_h2_c4"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 4]]></Expression>
+      <Expression name="amb_h2_c5"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 5]]></Expression>
+      <Expression name="amb_h2_c6"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 6]]></Expression>
+      <Expression name="amb_h2_c7"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 7]]></Expression>
+      <Expression name="amb_h2_c8"><![CDATA[(([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12]) % 10) == 8]]></Expression>
+     </Expressions>
+     <Compare expression="amb_h2_c0">
+      <Group name="amb_h2_d0" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_0_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_0_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_h2_c1">
+      <Group name="amb_h2_d1" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_1_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_1_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_h2_c2">
+      <Group name="amb_h2_d2" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_2_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_2_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_h2_c3">
+      <Group name="amb_h2_d3" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_3_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_3_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_h2_c4">
+      <Group name="amb_h2_d4" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_4_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_4_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_h2_c5">
+      <Group name="amb_h2_d5" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_5_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_5_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_h2_c6">
+      <Group name="amb_h2_d6" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_6_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_6_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_h2_c7">
+      <Group name="amb_h2_d7" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_7_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_7_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_h2_c8">
+      <Group name="amb_h2_d8" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_8_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_8_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Default>
+      <Group name="amb_h2_d9" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_9_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_9_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Default>
+    </Condition>
+   </Group>
+   <Group name="amb_colon" x="203" y="112" width="44" height="231" pivotX="0" pivotY="0">
+    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 203 : 144" />
+    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 112 : 98" />
+    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1364" />
+    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1342" />
+    <ListConfiguration id="theme">
+     <ListOption id="px_orig">
+      <PartImage x="0" y="0" width="44" height="231">
+       <Image resource="px_orig_colon_00" />
+      </PartImage>
+     </ListOption>
+     <ListOption id="px_touhou">
+      <PartImage x="0" y="0" width="44" height="231">
+       <Image resource="px_touhou_colon_00" />
+      </PartImage>
+     </ListOption>
+    </ListConfiguration>
+   </Group>
+   <Group name="amb_m1" x="239" y="112" width="104" height="231" pivotX="0" pivotY="0">
+    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 239 : 188" />
+    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 112 : 98" />
+    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1346" />
+    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1342" />
+    <Condition>
+     <Expressions>
+      <Expression name="amb_m1_c0"><![CDATA[[MINUTE] < 10]]></Expression>
+      <Expression name="amb_m1_c1"><![CDATA[[MINUTE] < 20]]></Expression>
+      <Expression name="amb_m1_c2"><![CDATA[[MINUTE] < 30]]></Expression>
+      <Expression name="amb_m1_c3"><![CDATA[[MINUTE] < 40]]></Expression>
+      <Expression name="amb_m1_c4"><![CDATA[[MINUTE] < 50]]></Expression>
+     </Expressions>
+     <Compare expression="amb_m1_c0">
+      <Group name="amb_m1_d0" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_0_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_0_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_m1_c1">
+      <Group name="amb_m1_d1" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_1_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_1_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_m1_c2">
+      <Group name="amb_m1_d2" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_2_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_2_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_m1_c3">
+      <Group name="amb_m1_d3" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_3_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_3_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_m1_c4">
+      <Group name="amb_m1_d4" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_4_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_4_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Default>
+      <Group name="amb_m1_d5" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_5_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_5_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Default>
+    </Condition>
+   </Group>
+   <Group name="amb_m2" x="335" y="112" width="104" height="231" pivotX="0" pivotY="0">
+    <Transform target="x" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 335 : 300" />
+    <Transform target="y" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 112 : 98" />
+    <Transform target="scaleX" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1346" />
+    <Transform target="scaleY" value="([CONFIGURATION.leading_zero]==&quot;TRUE&quot;||([IS_24_HOUR_MODE]?[HOUR_0_23]:[HOUR_1_12])&gt;=10) ? 1 : 1.1342" />
+    <Condition>
+     <Expressions>
+      <Expression name="amb_m2_c0"><![CDATA[([MINUTE] % 10) == 0]]></Expression>
+      <Expression name="amb_m2_c1"><![CDATA[([MINUTE] % 10) == 1]]></Expression>
+      <Expression name="amb_m2_c2"><![CDATA[([MINUTE] % 10) == 2]]></Expression>
+      <Expression name="amb_m2_c3"><![CDATA[([MINUTE] % 10) == 3]]></Expression>
+      <Expression name="amb_m2_c4"><![CDATA[([MINUTE] % 10) == 4]]></Expression>
+      <Expression name="amb_m2_c5"><![CDATA[([MINUTE] % 10) == 5]]></Expression>
+      <Expression name="amb_m2_c6"><![CDATA[([MINUTE] % 10) == 6]]></Expression>
+      <Expression name="amb_m2_c7"><![CDATA[([MINUTE] % 10) == 7]]></Expression>
+      <Expression name="amb_m2_c8"><![CDATA[([MINUTE] % 10) == 8]]></Expression>
+     </Expressions>
+     <Compare expression="amb_m2_c0">
+      <Group name="amb_m2_d0" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_0_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_0_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_m2_c1">
+      <Group name="amb_m2_d1" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_1_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_1_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_m2_c2">
+      <Group name="amb_m2_d2" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_2_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_2_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_m2_c3">
+      <Group name="amb_m2_d3" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_3_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_3_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_m2_c4">
+      <Group name="amb_m2_d4" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_4_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_4_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_m2_c5">
+      <Group name="amb_m2_d5" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_5_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_5_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_m2_c6">
+      <Group name="amb_m2_d6" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_6_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_6_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_m2_c7">
+      <Group name="amb_m2_d7" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_7_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_7_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Compare expression="amb_m2_c8">
+      <Group name="amb_m2_d8" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_8_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_8_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Compare>
+     <Default>
+      <Group name="amb_m2_d9" x="0" y="0" width="104" height="231">
+       <ListConfiguration id="theme">
+        <ListOption id="px_orig">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_orig_9_00" />
+         </PartImage>
+        </ListOption>
+        <ListOption id="px_touhou">
+         <PartImage x="0" y="0" width="104" height="231">
+          <Image resource="px_touhou_9_00" />
+         </PartImage>
+        </ListOption>
+       </ListConfiguration>
+      </Group>
+     </Default>
+    </Condition>
+   </Group>
+  </Group>
+
+  <!-- Pixel Info Mode (Date + Left-to-Right HP Battery Bar): Active vs Ambient -->
+  <Group name="pixel_info_active_layer" x="0" y="0" width="450" height="450" alpha="255">
+   <Variant mode="AMBIENT" target="alpha" value="0" />
+   <Condition>
+    <Expressions>
+     <Expression name="act_is_pixel_info"><![CDATA[[CONFIGURATION.info_style] == "pixel_info"]]></Expression>
+    </Expressions>
+    <Compare expression="act_is_pixel_info">
+     <Condition>
+      <Expressions>
+       <Expression name="light_bg"><![CDATA[[CONFIGURATION.bg_color] == "sky" || [CONFIGURATION.bg_color] == "moss"]]></Expression>
+      </Expressions>
+      <Compare expression="light_bg">
+       <Group name="pixel_info_light_bg" x="0" y="0" width="450" height="450">
+        <PartText x="85" y="50" width="280" height="42">
+         <Text align="CENTER" verticalAlign="CENTER">
+          <Font family="pixel_bold" size="30" letterSpacing="0.06" color="#FF14181F">
+           <Upper>
+            <Template>%s %s
+             <Parameter expression="[DAY_OF_WEEK_S]" />
+             <Parameter expression="[DAY]" />
+            </Template>
+           </Upper>
+          </Font>
+         </Text>
+        </PartText>
+        <PartImage x="94" y="362" width="156" height="30">
+         <Image resource="hp_frame_dark" />
+        </PartImage>
+        <PartImage x="98" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt;= 20) ? 255 : 0" />
+         <Image resource="hp_seg_dark" />
+        </PartImage>
+        <PartImage x="98" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 0 &amp;&amp; [BATTERY_PERCENT] &lt; 20) ? 255 : 0" />
+         <Image resource="hp_seg_low" />
+        </PartImage>
+        <PartImage x="113" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt;= 20) ? 255 : 0" />
+         <Image resource="hp_seg_dark" />
+        </PartImage>
+        <PartImage x="113" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 10 &amp;&amp; [BATTERY_PERCENT] &lt; 20) ? 255 : 0" />
+         <Image resource="hp_seg_low" />
+        </PartImage>
+        <PartImage x="128" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 20) ? 255 : 0" />
+         <Image resource="hp_seg_dark" />
+        </PartImage>
+        <PartImage x="143" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 30) ? 255 : 0" />
+         <Image resource="hp_seg_dark" />
+        </PartImage>
+        <PartImage x="158" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 40) ? 255 : 0" />
+         <Image resource="hp_seg_dark" />
+        </PartImage>
+        <PartImage x="173" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 50) ? 255 : 0" />
+         <Image resource="hp_seg_dark" />
+        </PartImage>
+        <PartImage x="188" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 60) ? 255 : 0" />
+         <Image resource="hp_seg_dark" />
+        </PartImage>
+        <PartImage x="203" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 70) ? 255 : 0" />
+         <Image resource="hp_seg_dark" />
+        </PartImage>
+        <PartImage x="218" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 80) ? 255 : 0" />
+         <Image resource="hp_seg_dark" />
+        </PartImage>
+        <PartImage x="233" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 90) ? 255 : 0" />
+         <Image resource="hp_seg_dark" />
+        </PartImage>
+        <PartText x="260" y="356" width="100" height="42">
+         <Text align="START" verticalAlign="CENTER">
+          <Font family="pixel_bold" size="28" letterSpacing="0.04" color="#FF14181F">
+           <Template>%s%%
+            <Parameter expression="[BATTERY_PERCENT]" />
+           </Template>
+          </Font>
+         </Text>
+        </PartText>
+       </Group>
+      </Compare>
+      <Default>
+       <Group name="pixel_info_dark_bg" x="0" y="0" width="450" height="450">
+        <PartText x="85" y="50" width="280" height="42">
+         <Text align="CENTER" verticalAlign="CENTER">
+          <Font family="pixel_bold" size="30" letterSpacing="0.06" color="#FFF5F0FF">
+           <Upper>
+            <Template>%s %s
+             <Parameter expression="[DAY_OF_WEEK_S]" />
+             <Parameter expression="[DAY]" />
+            </Template>
+           </Upper>
+          </Font>
+         </Text>
+        </PartText>
+        <PartImage x="94" y="362" width="156" height="30">
+         <Image resource="hp_frame_light" />
+        </PartImage>
+        <PartImage x="98" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt;= 20) ? 255 : 0" />
+         <Image resource="hp_seg_mint" />
+        </PartImage>
+        <PartImage x="98" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 0 &amp;&amp; [BATTERY_PERCENT] &lt; 20) ? 255 : 0" />
+         <Image resource="hp_seg_low" />
+        </PartImage>
+        <PartImage x="113" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt;= 20) ? 255 : 0" />
+         <Image resource="hp_seg_mint" />
+        </PartImage>
+        <PartImage x="113" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 10 &amp;&amp; [BATTERY_PERCENT] &lt; 20) ? 255 : 0" />
+         <Image resource="hp_seg_low" />
+        </PartImage>
+        <PartImage x="128" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 20) ? 255 : 0" />
+         <Image resource="hp_seg_mint" />
+        </PartImage>
+        <PartImage x="143" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 30) ? 255 : 0" />
+         <Image resource="hp_seg_mint" />
+        </PartImage>
+        <PartImage x="158" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 40) ? 255 : 0" />
+         <Image resource="hp_seg_mint" />
+        </PartImage>
+        <PartImage x="173" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 50) ? 255 : 0" />
+         <Image resource="hp_seg_mint" />
+        </PartImage>
+        <PartImage x="188" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 60) ? 255 : 0" />
+         <Image resource="hp_seg_mint" />
+        </PartImage>
+        <PartImage x="203" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 70) ? 255 : 0" />
+         <Image resource="hp_seg_mint" />
+        </PartImage>
+        <PartImage x="218" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 80) ? 255 : 0" />
+         <Image resource="hp_seg_mint" />
+        </PartImage>
+        <PartImage x="233" y="368" width="13" height="18">
+         <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 90) ? 255 : 0" />
+         <Image resource="hp_seg_mint" />
+        </PartImage>
+        <PartText x="260" y="356" width="100" height="42">
+         <Text align="START" verticalAlign="CENTER">
+          <Font family="pixel_bold" size="28" letterSpacing="0.04" color="#FFF5F0FF">
+           <Template>%s%%
+            <Parameter expression="[BATTERY_PERCENT]" />
+           </Template>
+          </Font>
+         </Text>
+        </PartText>
+       </Group>
+      </Default>
+     </Condition>
+    </Compare>
+   </Condition>
+  </Group>
+  <Group name="pixel_info_ambient_layer" x="0" y="0" width="450" height="450" alpha="0">
+   <Variant mode="AMBIENT" target="alpha" value="102" />
+   <Condition>
+    <Expressions>
+     <Expression name="amb_is_pixel_info"><![CDATA[[CONFIGURATION.info_style] == "pixel_info"]]></Expression>
+    </Expressions>
+    <Compare expression="amb_is_pixel_info">
+     <Group name="pixel_info_amb_content" x="0" y="0" width="450" height="450">
+      <PartText x="85" y="50" width="280" height="42">
+       <Text align="CENTER" verticalAlign="CENTER">
+        <Font family="pixel_bold" size="30" letterSpacing="0.06" color="#FFFFFFFF">
+         <Upper>
+          <Template>%s %s
+           <Parameter expression="[DAY_OF_WEEK_S]" />
+           <Parameter expression="[DAY]" />
+          </Template>
+         </Upper>
+        </Font>
+       </Text>
+      </PartText>
+      <PartImage x="94" y="362" width="156" height="30">
+       <Image resource="hp_frame_light" />
+      </PartImage>
+      <PartImage x="98" y="368" width="13" height="18">
+       <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 0) ? 255 : 0" />
+       <Image resource="hp_seg_aod" />
+      </PartImage>
+      <PartImage x="113" y="368" width="13" height="18">
+       <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 10) ? 255 : 0" />
+       <Image resource="hp_seg_aod" />
+      </PartImage>
+      <PartImage x="128" y="368" width="13" height="18">
+       <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 20) ? 255 : 0" />
+       <Image resource="hp_seg_aod" />
+      </PartImage>
+      <PartImage x="143" y="368" width="13" height="18">
+       <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 30) ? 255 : 0" />
+       <Image resource="hp_seg_aod" />
+      </PartImage>
+      <PartImage x="158" y="368" width="13" height="18">
+       <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 40) ? 255 : 0" />
+       <Image resource="hp_seg_aod" />
+      </PartImage>
+      <PartImage x="173" y="368" width="13" height="18">
+       <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 50) ? 255 : 0" />
+       <Image resource="hp_seg_aod" />
+      </PartImage>
+      <PartImage x="188" y="368" width="13" height="18">
+       <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 60) ? 255 : 0" />
+       <Image resource="hp_seg_aod" />
+      </PartImage>
+      <PartImage x="203" y="368" width="13" height="18">
+       <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 70) ? 255 : 0" />
+       <Image resource="hp_seg_aod" />
+      </PartImage>
+      <PartImage x="218" y="368" width="13" height="18">
+       <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 80) ? 255 : 0" />
+       <Image resource="hp_seg_aod" />
+      </PartImage>
+      <PartImage x="233" y="368" width="13" height="18">
+       <Transform target="alpha" value="([BATTERY_PERCENT] &gt; 90) ? 255 : 0" />
+       <Image resource="hp_seg_aod" />
+      </PartImage>
+      <PartText x="260" y="356" width="100" height="42">
+       <Text align="START" verticalAlign="CENTER">
+        <Font family="pixel_bold" size="28" letterSpacing="0.04" color="#FFFFFFFF">
+         <Template>%s%%
+          <Parameter expression="[BATTERY_PERCENT]" />
+         </Template>
+        </Font>
+       </Text>
+      </PartText>
+     </Group>
+    </Compare>
+   </Condition>
+  </Group>
+
+  <!-- Complication Slots (EMPTY by default) -->
+  <ComplicationSlot slotId="0" name="top_slot" displayName="slot_top_name" isCustomizable="TRUE" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY" x="110" y="48" width="230" height="44">
+   <BoundingBox x="0" y="0" width="230" height="44" />
+   <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+   <Complication type="SHORT_TEXT">
+    <Group name="comp_txt_act_1" x="0" y="0" width="230" height="44" alpha="255">
+     <Variant mode="AMBIENT" target="alpha" value="0" />
+     <Condition>
+      <Expressions>
+       <Expression name="show_comp_mode_2"><![CDATA[[CONFIGURATION.info_style] == "complications"]]></Expression>
+      </Expressions>
+      <Compare expression="show_comp_mode_2">
+       <Condition>
+        <Expressions>
+         <Expression name="comp_light_bg_3"><![CDATA[[CONFIGURATION.bg_color] == "sky" || [CONFIGURATION.bg_color] == "moss"]]></Expression>
+        </Expressions>
+        <Compare expression="comp_light_bg_3">
+         <PartText x="0" y="0" width="230" height="44">
+          <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+           <Font family="pixel_bold" size="20" letterSpacing="0.06" color="#FF14181F">
+            <Upper>
+             <Template>%s
+              <Parameter expression="[COMPLICATION.TEXT]" />
+             </Template>
+            </Upper>
+           </Font>
+          </Text>
+         </PartText>
+        </Compare>
+        <Default>
+         <PartText x="0" y="0" width="230" height="44">
+          <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+           <Font family="pixel_bold" size="20" letterSpacing="0.06" color="#FFF5F0FF">
+            <Upper>
+             <Template>%s
+              <Parameter expression="[COMPLICATION.TEXT]" />
+             </Template>
+            </Upper>
+           </Font>
+          </Text>
+         </PartText>
+        </Default>
+       </Condition>
+      </Compare>
+     </Condition>
+    </Group>
+    <Group name="comp_txt_amb_4" x="0" y="0" width="230" height="44" alpha="0">
+     <Variant mode="AMBIENT" target="alpha" value="102" />
+     <Condition>
+      <Expressions>
+       <Expression name="show_comp_mode_5"><![CDATA[[CONFIGURATION.info_style] == "complications"]]></Expression>
+      </Expressions>
+      <Compare expression="show_comp_mode_5">
+       <PartText x="0" y="0" width="230" height="44">
+        <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+         <Font family="pixel_bold" size="20" letterSpacing="0.06" color="#FFFFFFFF">
+          <Upper>
+           <Template>%s
+            <Parameter expression="[COMPLICATION.TEXT]" />
+           </Template>
+          </Upper>
+         </Font>
+        </Text>
+       </PartText>
+      </Compare>
+     </Condition>
+    </Group>
+   </Complication>
+   <Complication type="RANGED_VALUE">
+    <Group name="comp_txt_act_6" x="0" y="0" width="230" height="44" alpha="255">
+     <Variant mode="AMBIENT" target="alpha" value="0" />
+     <Condition>
+      <Expressions>
+       <Expression name="show_comp_mode_7"><![CDATA[[CONFIGURATION.info_style] == "complications"]]></Expression>
+      </Expressions>
+      <Compare expression="show_comp_mode_7">
+       <Condition>
+        <Expressions>
+         <Expression name="comp_light_bg_8"><![CDATA[[CONFIGURATION.bg_color] == "sky" || [CONFIGURATION.bg_color] == "moss"]]></Expression>
+        </Expressions>
+        <Compare expression="comp_light_bg_8">
+         <PartText x="0" y="0" width="230" height="44">
+          <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+           <Font family="pixel_bold" size="20" letterSpacing="0.06" color="#FF14181F">
+            <Upper>
+             <Template>%s
+              <Parameter expression="[COMPLICATION.TEXT]" />
+             </Template>
+            </Upper>
+           </Font>
+          </Text>
+         </PartText>
+        </Compare>
+        <Default>
+         <PartText x="0" y="0" width="230" height="44">
+          <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+           <Font family="pixel_bold" size="20" letterSpacing="0.06" color="#FFF5F0FF">
+            <Upper>
+             <Template>%s
+              <Parameter expression="[COMPLICATION.TEXT]" />
+             </Template>
+            </Upper>
+           </Font>
+          </Text>
+         </PartText>
+        </Default>
+       </Condition>
+      </Compare>
+     </Condition>
+    </Group>
+    <Group name="comp_txt_amb_9" x="0" y="0" width="230" height="44" alpha="0">
+     <Variant mode="AMBIENT" target="alpha" value="102" />
+     <Condition>
+      <Expressions>
+       <Expression name="show_comp_mode_10"><![CDATA[[CONFIGURATION.info_style] == "complications"]]></Expression>
+      </Expressions>
+      <Compare expression="show_comp_mode_10">
+       <PartText x="0" y="0" width="230" height="44">
+        <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+         <Font family="pixel_bold" size="20" letterSpacing="0.06" color="#FFFFFFFF">
+          <Upper>
+           <Template>%s
+            <Parameter expression="[COMPLICATION.TEXT]" />
+           </Template>
+          </Upper>
+         </Font>
+        </Text>
+       </PartText>
+      </Compare>
+     </Condition>
+    </Group>
+   </Complication>
+   <Complication type="MONOCHROMATIC_IMAGE">
+    <Group name="comp_img_act_11" x="98" y="5" width="34" height="34" alpha="255">
+     <Variant mode="AMBIENT" target="alpha" value="0" />
+     <Condition>
+      <Expressions>
+       <Expression name="show_comp_img_12"><![CDATA[[CONFIGURATION.info_style] == "complications"]]></Expression>
+      </Expressions>
+      <Compare expression="show_comp_img_12">
+       <Condition>
+        <Expressions>
+         <Expression name="comp_img_light_13"><![CDATA[[CONFIGURATION.bg_color] == "sky" || [CONFIGURATION.bg_color] == "moss"]]></Expression>
+        </Expressions>
+        <Compare expression="comp_img_light_13">
+         <PartImage x="0" y="0" width="34" height="34" tintColor="#FF14181F">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+         </PartImage>
+        </Compare>
+        <Default>
+         <PartImage x="0" y="0" width="34" height="34" tintColor="#FFF5F0FF">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+         </PartImage>
+        </Default>
+       </Condition>
+      </Compare>
+     </Condition>
+    </Group>
+    <Group name="comp_img_amb_14" x="98" y="5" width="34" height="34" alpha="0">
+     <Variant mode="AMBIENT" target="alpha" value="102" />
+     <Condition>
+      <Expressions>
+       <Expression name="show_comp_img_15"><![CDATA[[CONFIGURATION.info_style] == "complications"]]></Expression>
+      </Expressions>
+      <Compare expression="show_comp_img_15">
+       <PartImage x="0" y="0" width="34" height="34" tintColor="#FFFFFFFF">
+        <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+       </PartImage>
+      </Compare>
+     </Condition>
+    </Group>
+   </Complication>
+   <Complication type="SMALL_IMAGE">
+    <Group name="comp_img_act_16" x="98" y="5" width="34" height="34" alpha="255">
+     <Variant mode="AMBIENT" target="alpha" value="0" />
+     <Condition>
+      <Expressions>
+       <Expression name="show_comp_img_17"><![CDATA[[CONFIGURATION.info_style] == "complications"]]></Expression>
+      </Expressions>
+      <Compare expression="show_comp_img_17">
+       <PartImage x="0" y="0" width="34" height="34">
+        <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+       </PartImage>
+      </Compare>
+     </Condition>
+    </Group>
+    <Group name="comp_img_amb_18" x="98" y="5" width="34" height="34" alpha="0">
+     <Variant mode="AMBIENT" target="alpha" value="102" />
+     <Condition>
+      <Expressions>
+       <Expression name="show_comp_img_19"><![CDATA[[CONFIGURATION.info_style] == "complications"]]></Expression>
+      </Expressions>
+      <Compare expression="show_comp_img_19">
+       <PartImage x="0" y="0" width="34" height="34">
+        <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+       </PartImage>
+      </Compare>
+     </Condition>
+    </Group>
+   </Complication>
+  </ComplicationSlot>
+  <ComplicationSlot slotId="1" name="bottom_slot" displayName="slot_bottom_name" isCustomizable="TRUE" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY" x="110" y="356" width="230" height="42">
+   <BoundingBox x="0" y="0" width="230" height="42" />
+   <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+   <Complication type="SHORT_TEXT">
+    <Group name="comp_txt_act_20" x="0" y="0" width="230" height="42" alpha="255">
+     <Variant mode="AMBIENT" target="alpha" value="0" />
+     <Condition>
+      <Expressions>
+       <Expression name="show_comp_mode_21"><![CDATA[[CONFIGURATION.info_style] == "complications"]]></Expression>
+      </Expressions>
+      <Compare expression="show_comp_mode_21">
+       <Condition>
+        <Expressions>
+         <Expression name="comp_light_bg_22"><![CDATA[[CONFIGURATION.bg_color] == "sky" || [CONFIGURATION.bg_color] == "moss"]]></Expression>
+        </Expressions>
+        <Compare expression="comp_light_bg_22">
+         <PartText x="0" y="0" width="230" height="42">
+          <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+           <Font family="pixel_bold" size="20" letterSpacing="0.06" color="#FF14181F">
+            <Upper>
+             <Template>%s
+              <Parameter expression="[COMPLICATION.TEXT]" />
+             </Template>
+            </Upper>
+           </Font>
+          </Text>
+         </PartText>
+        </Compare>
+        <Default>
+         <PartText x="0" y="0" width="230" height="42">
+          <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+           <Font family="pixel_bold" size="20" letterSpacing="0.06" color="#FFF5F0FF">
+            <Upper>
+             <Template>%s
+              <Parameter expression="[COMPLICATION.TEXT]" />
+             </Template>
+            </Upper>
+           </Font>
+          </Text>
+         </PartText>
+        </Default>
+       </Condition>
+      </Compare>
+     </Condition>
+    </Group>
+    <Group name="comp_txt_amb_23" x="0" y="0" width="230" height="42" alpha="0">
+     <Variant mode="AMBIENT" target="alpha" value="102" />
+     <Condition>
+      <Expressions>
+       <Expression name="show_comp_mode_24"><![CDATA[[CONFIGURATION.info_style] == "complications"]]></Expression>
+      </Expressions>
+      <Compare expression="show_comp_mode_24">
+       <PartText x="0" y="0" width="230" height="42">
+        <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+         <Font family="pixel_bold" size="20" letterSpacing="0.06" color="#FFFFFFFF">
+          <Upper>
+           <Template>%s
+            <Parameter expression="[COMPLICATION.TEXT]" />
+           </Template>
+          </Upper>
+         </Font>
+        </Text>
+       </PartText>
+      </Compare>
+     </Condition>
+    </Group>
+   </Complication>
+   <Complication type="RANGED_VALUE">
+    <Group name="comp_txt_act_25" x="0" y="0" width="230" height="42" alpha="255">
+     <Variant mode="AMBIENT" target="alpha" value="0" />
+     <Condition>
+      <Expressions>
+       <Expression name="show_comp_mode_26"><![CDATA[[CONFIGURATION.info_style] == "complications"]]></Expression>
+      </Expressions>
+      <Compare expression="show_comp_mode_26">
+       <Condition>
+        <Expressions>
+         <Expression name="comp_light_bg_27"><![CDATA[[CONFIGURATION.bg_color] == "sky" || [CONFIGURATION.bg_color] == "moss"]]></Expression>
+        </Expressions>
+        <Compare expression="comp_light_bg_27">
+         <PartText x="0" y="0" width="230" height="42">
+          <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+           <Font family="pixel_bold" size="20" letterSpacing="0.06" color="#FF14181F">
+            <Upper>
+             <Template>%s
+              <Parameter expression="[COMPLICATION.TEXT]" />
+             </Template>
+            </Upper>
+           </Font>
+          </Text>
+         </PartText>
+        </Compare>
+        <Default>
+         <PartText x="0" y="0" width="230" height="42">
+          <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+           <Font family="pixel_bold" size="20" letterSpacing="0.06" color="#FFF5F0FF">
+            <Upper>
+             <Template>%s
+              <Parameter expression="[COMPLICATION.TEXT]" />
+             </Template>
+            </Upper>
+           </Font>
+          </Text>
+         </PartText>
+        </Default>
+       </Condition>
+      </Compare>
+     </Condition>
+    </Group>
+    <Group name="comp_txt_amb_28" x="0" y="0" width="230" height="42" alpha="0">
+     <Variant mode="AMBIENT" target="alpha" value="102" />
+     <Condition>
+      <Expressions>
+       <Expression name="show_comp_mode_29"><![CDATA[[CONFIGURATION.info_style] == "complications"]]></Expression>
+      </Expressions>
+      <Compare expression="show_comp_mode_29">
+       <PartText x="0" y="0" width="230" height="42">
+        <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+         <Font family="pixel_bold" size="20" letterSpacing="0.06" color="#FFFFFFFF">
+          <Upper>
+           <Template>%s
+            <Parameter expression="[COMPLICATION.TEXT]" />
+           </Template>
+          </Upper>
+         </Font>
+        </Text>
+       </PartText>
+      </Compare>
+     </Condition>
+    </Group>
+   </Complication>
+   <Complication type="MONOCHROMATIC_IMAGE">
+    <Group name="comp_img_act_30" x="98" y="4" width="34" height="34" alpha="255">
+     <Variant mode="AMBIENT" target="alpha" value="0" />
+     <Condition>
+      <Expressions>
+       <Expression name="show_comp_img_31"><![CDATA[[CONFIGURATION.info_style] == "complications"]]></Expression>
+      </Expressions>
+      <Compare expression="show_comp_img_31">
+       <Condition>
+        <Expressions>
+         <Expression name="comp_img_light_32"><![CDATA[[CONFIGURATION.bg_color] == "sky" || [CONFIGURATION.bg_color] == "moss"]]></Expression>
+        </Expressions>
+        <Compare expression="comp_img_light_32">
+         <PartImage x="0" y="0" width="34" height="34" tintColor="#FF14181F">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+         </PartImage>
+        </Compare>
+        <Default>
+         <PartImage x="0" y="0" width="34" height="34" tintColor="#FFF5F0FF">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+         </PartImage>
+        </Default>
+       </Condition>
+      </Compare>
+     </Condition>
+    </Group>
+    <Group name="comp_img_amb_33" x="98" y="4" width="34" height="34" alpha="0">
+     <Variant mode="AMBIENT" target="alpha" value="102" />
+     <Condition>
+      <Expressions>
+       <Expression name="show_comp_img_34"><![CDATA[[CONFIGURATION.info_style] == "complications"]]></Expression>
+      </Expressions>
+      <Compare expression="show_comp_img_34">
+       <PartImage x="0" y="0" width="34" height="34" tintColor="#FFFFFFFF">
+        <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+       </PartImage>
+      </Compare>
+     </Condition>
+    </Group>
+   </Complication>
+   <Complication type="SMALL_IMAGE">
+    <Group name="comp_img_act_35" x="98" y="4" width="34" height="34" alpha="255">
+     <Variant mode="AMBIENT" target="alpha" value="0" />
+     <Condition>
+      <Expressions>
+       <Expression name="show_comp_img_36"><![CDATA[[CONFIGURATION.info_style] == "complications"]]></Expression>
+      </Expressions>
+      <Compare expression="show_comp_img_36">
+       <PartImage x="0" y="0" width="34" height="34">
+        <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+       </PartImage>
+      </Compare>
+     </Condition>
+    </Group>
+    <Group name="comp_img_amb_37" x="98" y="4" width="34" height="34" alpha="0">
+     <Variant mode="AMBIENT" target="alpha" value="102" />
+     <Condition>
+      <Expressions>
+       <Expression name="show_comp_img_38"><![CDATA[[CONFIGURATION.info_style] == "complications"]]></Expression>
+      </Expressions>
+      <Compare expression="show_comp_img_38">
+       <PartImage x="0" y="0" width="34" height="34">
+        <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+       </PartImage>
+      </Compare>
+     </Condition>
+    </Group>
+   </Complication>
+  </ComplicationSlot>
+  <ComplicationSlot slotId="2" name="left_slot" displayName="slot_left_name" isCustomizable="TRUE" supportedTypes="SHORT_TEXT MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY" x="60" y="340" width="32" height="32">
+   <BoundingBox x="0" y="0" width="32" height="32" />
+   <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+   <Complication type="SHORT_TEXT">
+    <Group name="comp_txt_act_39" x="0" y="0" width="32" height="32" alpha="255">
+     <Variant mode="AMBIENT" target="alpha" value="0" />
+     <Condition>
+      <Expressions>
+       <Expression name="comp_light_bg_40"><![CDATA[[CONFIGURATION.bg_color] == "sky" || [CONFIGURATION.bg_color] == "moss"]]></Expression>
+      </Expressions>
+      <Compare expression="comp_light_bg_40">
+       <PartText x="0" y="0" width="32" height="32">
+        <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+         <Font family="pixel_bold" size="13" letterSpacing="0.06" color="#FF14181F">
+          <Upper>
+           <Template>%s
+            <Parameter expression="[COMPLICATION.TEXT]" />
+           </Template>
+          </Upper>
+         </Font>
+        </Text>
+       </PartText>
+      </Compare>
+      <Default>
+       <PartText x="0" y="0" width="32" height="32">
+        <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+         <Font family="pixel_bold" size="13" letterSpacing="0.06" color="#FFF5F0FF">
+          <Upper>
+           <Template>%s
+            <Parameter expression="[COMPLICATION.TEXT]" />
+           </Template>
+          </Upper>
+         </Font>
+        </Text>
+       </PartText>
+      </Default>
+     </Condition>
+    </Group>
+    <Group name="comp_txt_amb_41" x="0" y="0" width="32" height="32" alpha="0">
+     <Variant mode="AMBIENT" target="alpha" value="102" />
+     <PartText x="0" y="0" width="32" height="32">
+      <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+       <Font family="pixel_bold" size="13" letterSpacing="0.06" color="#FFFFFFFF">
+        <Upper>
+         <Template>%s
+          <Parameter expression="[COMPLICATION.TEXT]" />
+         </Template>
+        </Upper>
+       </Font>
+      </Text>
+     </PartText>
+    </Group>
+   </Complication>
+   <Complication type="MONOCHROMATIC_IMAGE">
+    <Group name="comp_img_act_42" x="1" y="1" width="30" height="30" alpha="255">
+     <Variant mode="AMBIENT" target="alpha" value="0" />
+     <Condition>
+      <Expressions>
+       <Expression name="comp_img_light_43"><![CDATA[[CONFIGURATION.bg_color] == "sky" || [CONFIGURATION.bg_color] == "moss"]]></Expression>
+      </Expressions>
+      <Compare expression="comp_img_light_43">
+       <PartImage x="0" y="0" width="30" height="30" tintColor="#FF14181F">
+        <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+       </PartImage>
+      </Compare>
+      <Default>
+       <PartImage x="0" y="0" width="30" height="30" tintColor="#FFF5F0FF">
+        <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+       </PartImage>
+      </Default>
+     </Condition>
+    </Group>
+    <Group name="comp_img_amb_44" x="1" y="1" width="30" height="30" alpha="0">
+     <Variant mode="AMBIENT" target="alpha" value="102" />
+     <PartImage x="0" y="0" width="30" height="30" tintColor="#FFFFFFFF">
+      <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+     </PartImage>
+    </Group>
+   </Complication>
+   <Complication type="SMALL_IMAGE">
+    <Group name="comp_img_act_45" x="1" y="1" width="30" height="30" alpha="255">
+     <Variant mode="AMBIENT" target="alpha" value="0" />
+     <PartImage x="0" y="0" width="30" height="30">
+      <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+     </PartImage>
+    </Group>
+    <Group name="comp_img_amb_46" x="1" y="1" width="30" height="30" alpha="0">
+     <Variant mode="AMBIENT" target="alpha" value="102" />
+     <PartImage x="0" y="0" width="30" height="30">
+      <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+     </PartImage>
+    </Group>
+   </Complication>
+  </ComplicationSlot>
+  <ComplicationSlot slotId="3" name="right_slot" displayName="slot_right_name" isCustomizable="TRUE" supportedTypes="SHORT_TEXT MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY" x="358" y="340" width="32" height="32">
+   <BoundingBox x="0" y="0" width="32" height="32" />
+   <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+   <Complication type="SHORT_TEXT">
+    <Group name="comp_txt_act_47" x="0" y="0" width="32" height="32" alpha="255">
+     <Variant mode="AMBIENT" target="alpha" value="0" />
+     <Condition>
+      <Expressions>
+       <Expression name="comp_light_bg_48"><![CDATA[[CONFIGURATION.bg_color] == "sky" || [CONFIGURATION.bg_color] == "moss"]]></Expression>
+      </Expressions>
+      <Compare expression="comp_light_bg_48">
+       <PartText x="0" y="0" width="32" height="32">
+        <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+         <Font family="pixel_bold" size="13" letterSpacing="0.06" color="#FF14181F">
+          <Upper>
+           <Template>%s
+            <Parameter expression="[COMPLICATION.TEXT]" />
+           </Template>
+          </Upper>
+         </Font>
+        </Text>
+       </PartText>
+      </Compare>
+      <Default>
+       <PartText x="0" y="0" width="32" height="32">
+        <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+         <Font family="pixel_bold" size="13" letterSpacing="0.06" color="#FFF5F0FF">
+          <Upper>
+           <Template>%s
+            <Parameter expression="[COMPLICATION.TEXT]" />
+           </Template>
+          </Upper>
+         </Font>
+        </Text>
+       </PartText>
+      </Default>
+     </Condition>
+    </Group>
+    <Group name="comp_txt_amb_49" x="0" y="0" width="32" height="32" alpha="0">
+     <Variant mode="AMBIENT" target="alpha" value="102" />
+     <PartText x="0" y="0" width="32" height="32">
+      <Text align="CENTER" verticalAlign="CENTER" isAutoSize="TRUE" ellipsis="TRUE">
+       <Font family="pixel_bold" size="13" letterSpacing="0.06" color="#FFFFFFFF">
+        <Upper>
+         <Template>%s
+          <Parameter expression="[COMPLICATION.TEXT]" />
+         </Template>
+        </Upper>
+       </Font>
+      </Text>
+     </PartText>
+    </Group>
+   </Complication>
+   <Complication type="MONOCHROMATIC_IMAGE">
+    <Group name="comp_img_act_50" x="1" y="1" width="30" height="30" alpha="255">
+     <Variant mode="AMBIENT" target="alpha" value="0" />
+     <Condition>
+      <Expressions>
+       <Expression name="comp_img_light_51"><![CDATA[[CONFIGURATION.bg_color] == "sky" || [CONFIGURATION.bg_color] == "moss"]]></Expression>
+      </Expressions>
+      <Compare expression="comp_img_light_51">
+       <PartImage x="0" y="0" width="30" height="30" tintColor="#FF14181F">
+        <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+       </PartImage>
+      </Compare>
+      <Default>
+       <PartImage x="0" y="0" width="30" height="30" tintColor="#FFF5F0FF">
+        <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+       </PartImage>
+      </Default>
+     </Condition>
+    </Group>
+    <Group name="comp_img_amb_52" x="1" y="1" width="30" height="30" alpha="0">
+     <Variant mode="AMBIENT" target="alpha" value="102" />
+     <PartImage x="0" y="0" width="30" height="30" tintColor="#FFFFFFFF">
+      <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+     </PartImage>
+    </Group>
+   </Complication>
+   <Complication type="SMALL_IMAGE">
+    <Group name="comp_img_act_53" x="1" y="1" width="30" height="30" alpha="255">
+     <Variant mode="AMBIENT" target="alpha" value="0" />
+     <PartImage x="0" y="0" width="30" height="30">
+      <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+     </PartImage>
+    </Group>
+    <Group name="comp_img_amb_54" x="1" y="1" width="30" height="30" alpha="0">
+     <Variant mode="AMBIENT" target="alpha" value="102" />
+     <PartImage x="0" y="0" width="30" height="30">
+      <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+     </PartImage>
+    </Group>
+   </Complication>
+  </ComplicationSlot>
+ </Scene>
+</WatchFace>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NekoClock</string>
+    <string name="widget_name">NekoClock</string>
+    <string name="widget_description">Анимированные пиксельные часы с персонажами для рабочего стола и экрана блокировки</string>
+</resources>
